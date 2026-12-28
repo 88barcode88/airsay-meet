@@ -2,7 +2,8 @@ import { Buffer } from "node:buffer";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
-const sourcePath = resolve("public/icons/vosio-192.png");
+// The PNG must be RGBA: Next.js rejects an ICO with a plain RGB image, so the rounded mark with transparent corners is used.
+const sourcePath = resolve("extension/icons/icon-128.png");
 const outputPath = resolve("app/favicon.ico");
 
 // createSingleImageIco wraps one tracked square PNG in the standard ICO directory structure.

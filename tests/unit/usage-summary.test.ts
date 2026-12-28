@@ -11,6 +11,12 @@ const createdAt = "2026-05-24T10:00:00.000Z";
 
 describe("usage summary calculations", () => {
   it.each([
+    ["gpt-6.2-sol", 12],
+    ["gpt-6.3-astra", 48],
+    ["gemini-4-hydrogen", 9],
+    ["gemini-4-neon", 18],
+    ["gemini-4-carbon", 24],
+    ["mistral-large-4", 2.8],
     ["gpt-6.1-sol", 12],
     ["gpt-6-astra", 60],
     ["gpt-5.6-sol", 24],
@@ -18,7 +24,7 @@ describe("usage summary calculations", () => {
     ["gpt-5.6-luna", 1.4],
     ["gpt-6-astra-low", 60],
     ["gpt-6-astra-medium", 60],
-    ["gemini-3.8-flash", 4.5],
+    ["gemini-3.8-flash", 9],
     ["mistral-small-2603", 0.75],
     ["mistral-large-2512", 2]
   ])("prices current or historical model %s without preference remapping", (model, expectedCost) => {

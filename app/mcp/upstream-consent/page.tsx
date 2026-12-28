@@ -11,7 +11,7 @@ export default async function McpUpstreamConsentPage({ searchParams }: { searchP
   if (!details) notFound();
   if (details.redirectUrl) redirect(details.redirectUrl);
   return <main className="auth-shell"><section className="auth-card" aria-label="Ověření připojení">
-    <div className="auth-heading"><h1>Ověřit připojení</h1><p>Vosio vytvoří pro schváleného klienta samostatné přihlášení. Rozsah přístupu jste vybrali v předchozím kroku.</p></div>
+    <div className="auth-heading"><h1>Ověřit připojení</h1><p>Airsay Meet vytvoří pro schváleného klienta samostatné přihlášení. Rozsah přístupu jste vybrali v předchozím kroku.</p></div>
     <form action="/api/mcp/oauth/consent" method="post" className="auth-form">
       <input name="authorizationId" value={details.authorizationId} type="hidden" /><input name="nonce" value={details.nonce} type="hidden" />
       <button name="action" value="upstream_approve" type="submit">Potvrdit připojení</button><button name="action" value="upstream_deny" type="submit">Odmítnout</button>

@@ -3,10 +3,11 @@ import "server-only";
 import { getMistralEnv } from "@/lib/env.server";
 import type { AiProviderProcessingResult } from "@/lib/ai/common";
 import type { RecordingChatMessage, RecordingChatProviderResult } from "@/lib/ai/chat-types";
+import { getAiModelOption } from "@/lib/model-options";
 import { classifyMistralProviderError, SafeAiProviderError } from "@/lib/ai/provider-errors";
 
 type MistralResponse = {
-  choices?: Array<{ message?: { content?: string } }>;
+  choices?: Array<{ message?: { content?: string | Array<{ text?: string; type?: string }> } }>;
   id?: string;
   usage?: {
     completion_tokens?: number;
@@ -46,11 +47,24 @@ function createMistralResponseFormat(outputSchema: unknown) {
   };
 }
 
+// createMistralReasoning sends an explicit effort only to models whose catalogue entry pins one.
+function createMistralReasoning(model: string) {
+  const effort = getAiModelOption(model)?.mistralReasoningEffort;
+  return effort ? { reasoning_effort: effort } : {};
+}
+
+// extractMistralText drops thinking chunks; reasoning models return a chunk list instead of a plain string.
+function extractMistralText(content: string | Array<{ text?: string; type?: string }> | undefined) {
+  if (!Array.isArray(content)) return content?.trim() ?? "";
+  return content.filter((chunk) => chunk.type === "text").map((chunk) => chunk.text ?? "").join("").trim();
+}
+
 // createMistralProcessingRequestBody builds one non-streaming Chat Completions request.
 export function createMistralProcessingRequestBody(input: RunMistralProcessingInput) {
   return {
     messages: [{ content: input.prompt, role: "user" as const }],
     model: input.model,
+    ...createMistralReasoning(input.model),
     response_format: createMistralResponseFormat(input.outputSchema),
     temperature: input.temperature
   };
@@ -64,6 +78,7 @@ export function createMistralChatRequestBody(input: RunMistralChatInput) {
       ...input.messages
     ],
     model: input.model,
+    ...createMistralReasoning(input.model),
     response_format: createMistralResponseFormat(input.outputSchema),
     temperature: 0.3
   };
@@ -71,7 +86,7 @@ export function createMistralChatRequestBody(input: RunMistralChatInput) {
 
 // extractMistralResult accepts only the documented text and usage result shape.
 function extractMistralResult(payload: MistralResponse | null): RecordingChatProviderResult {
-  const outputText = payload?.choices?.[0]?.message?.content?.trim() ?? "";
+  const outputText = extractMistralText(payload?.choices?.[0]?.message?.content);
 
   if (!outputText) {
     throw new SafeAiProviderError({ failureCode: "unknown", retryAfterAt: null });

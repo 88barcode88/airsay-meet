@@ -1,8 +1,8 @@
-# Vosio
+# Airsay Meet
 
-Vosio je Next.js PWA pro nahrávání a upload audia, live i souborové přepisy přes Soniox, uložené AI výstupy, úkoly, chat nad přepisem a volitelné sdílení nahrávek s kolegy.
+Airsay Meet (dříve Vosio) je Next.js PWA pro nahrávání a upload audia, live i souborové přepisy přes Soniox, uložené AI výstupy, úkoly, chat nad přepisem a volitelné sdílení nahrávek s kolegy. Technické názvy (repozitář, `vosio-mcp`, plugin, scopes) zůstávají `vosio`.
 
-Toto je veřejný zdrojový repozitář aplikace. Aktuální aplikace `0.3.2` obsahuje celé produktové funkce aktuální vývojové verze, migrační řetězec, MCP server i univerzální plugin. Neobsahuje cizí účty, API klíče ani uživatelská data. Každá instalace používá vlastní Supabase, Soniox, web a případné AI poskytovatele.
+Toto je veřejný zdrojový repozitář aplikace. Aktuální aplikace `0.4.0` obsahuje celé produktové funkce aktuální vývojové verze, migrační řetězec, MCP server i univerzální plugin. Neobsahuje cizí účty, API klíče ani uživatelská data. Každá instalace používá vlastní Supabase, Soniox, web a případné AI poskytovatele.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F88barcode88%2Fvosio&project-name=vosio&repository-name=vosio&env=NEXT_PUBLIC_SUPABASE_URL%2CNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY%2CNEXT_PUBLIC_APP_URL%2CSUPABASE_SERVICE_ROLE_KEY%2CSONIOX_API_KEY%2COPENAI_API_KEY&envDescription=Use%20your%20own%20Supabase%2C%20Soniox%20and%20AI%20accounts.&envLink=https%3A%2F%2Fgithub.com%2F88barcode88%2Fvosio%23nastaven%C3%AD)
 
@@ -50,7 +50,7 @@ supabase link --project-ref VAS_PROJECT_REF
 supabase db push
 ```
 
-Při upgradu aplikujte nové migrace **dřív, než nasadíte novou verzi webu**. Nová verze může hned volat nové databázové funkce (např. mazání celého checklistu volá `_v2` z `20261103140000`) a automatický deploy z `main` na databázi nepočká.
+Při upgradu aplikujte nové migrace **dřív, než nasadíte novou verzi webu**. Nová verze může hned volat nové databázové funkce (např. mazání celého checklistu volá `_v2` z `20261103140000`, nové AI modely ve verzi 0.4.0 potřebují `20261228100000_december_ai_models.sql`) a automatický deploy z `main` na databázi nepočká.
 
 Na existující instalaci nejprve vytvořte ověřenou zálohu a porovnejte skutečné schéma i migrační historii. Aplikujte pouze chybějící forwards. Neresetujte produkci, neupravujte staré migrace a neopravujte historii bez plánu. Sdílení mění oprávnění a capture kontrakty: databázi, web a workery upgradujte společně. [Databázový návod](supabase/README.md), [upgrade a rollback hranice](docs/api/project-sharing-runbook.md).
 

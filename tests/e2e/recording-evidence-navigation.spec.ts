@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { fixtureAudioUrl } from "./support/fixture-audio";
 
 type FixtureMode = "single" | "none" | "segmented" | "untimed";
 
@@ -69,11 +70,11 @@ test("single audio evidence seeks and plays from a direct click", async ({ page 
       json: {
         expiresIn: 300,
         mimeType: "audio/wav",
-        url: "https://media.vosio.test/evidence.wav"
+        url: fixtureAudioUrl("evidence.wav")
       }
     });
   });
-  await page.route("https://media.vosio.test/evidence.wav", async (route) => {
+  await page.route(fixtureAudioUrl("evidence.wav"), async (route) => {
     await route.fulfill({
       body: Buffer.from("UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=", "base64"),
       contentType: "audio/wav"

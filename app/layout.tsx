@@ -17,11 +17,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  applicationName: "Vosio",
+  applicationName: "Airsay Meet",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Vosio"
+    title: "Airsay Meet"
   },
   description: "Pracovní prostor pro nahrávky, přepisy a AI výstupy.",
   formatDetection: {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   other: {
     "vosio-license-marker": getVosioLicenseMarker()
   },
-  title: "Vosio"
+  title: "Airsay Meet"
 };
 
 export const viewport: Viewport = {

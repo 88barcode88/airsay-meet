@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, test } from "@playwright/test";
+import { fixtureAudioUrl } from "./support/fixture-audio";
 
 const recordingId = "00000000-0000-4000-8000-000000000201";
 const clientId = "00000000-0000-4000-8000-000000000204";
@@ -76,10 +77,10 @@ test("opens one owned current search result at its transcript without autoplay",
   await page.route("**/api/recordings/*/audio", async (route) => {
     await route.fulfill({
       contentType: "application/json",
-      json: { expiresIn: 300, mimeType: "audio/wav", url: "https://media.vosio.test/search.wav" }
+      json: { expiresIn: 300, mimeType: "audio/wav", url: fixtureAudioUrl("search.wav") }
     });
   });
-  await page.route("https://media.vosio.test/search.wav", async (route) => {
+  await page.route(fixtureAudioUrl("search.wav"), async (route) => {
     await route.fulfill({
       body: Buffer.from("UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=", "base64"),
       contentType: "audio/wav"

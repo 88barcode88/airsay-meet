@@ -34,7 +34,7 @@ describe("AI display helpers", () => {
 
   it("offers exactly two OpenAI models and retains historical labels", () => {
     expect(aiModelOptions.filter((option) => option.provider === "openai").map((option) => option.id))
-      .toEqual(["gpt-6.1-sol", "gpt-6-astra"]);
+      .toEqual(["gpt-6.2-sol", "gpt-6.3-astra"]);
     expect(getAiModelOption("gpt-6-astra-low")).toMatchObject({ label: "GPT-6 Astra · Low", reasoningEffort: "low" });
   });
 
@@ -96,28 +96,35 @@ describe("AI display helpers", () => {
   });
 
   it("normalizes only the explicit historical model aliases", () => {
-    expect(DEFAULT_AI_MODEL_ID).toBe("gpt-6.1-sol");
-    expect(normalizeAiModelId("gpt-4.1-mini")).toBe("gpt-6.1-sol");
-    expect(normalizeAiModelId("gpt-4.1-nano")).toBe("gpt-6.1-sol");
-    expect(normalizeAiModelId("gpt-5.4")).toBe("gpt-6.1-sol");
-    expect(normalizeAiModelId("gpt-5.4-mini")).toBe("gpt-6.1-sol");
-    expect(normalizeAiModelId("gpt-5.4-nano")).toBe("gpt-6.1-sol");
-    expect(normalizeAiModelId("gemini-3.1-flash-lite")).toBe("gemini-3.6-flash");
-    expect(normalizeAiModelId("gemini-3.1-pro-preview")).toBe("gemini-3.6-flash");
-    expect(normalizeAiModelId("gemini-3.5-flash")).toBe("gemini-3.6-flash");
-    expect(normalizeAiModelId("gpt-5.6-sol")).toBe("gpt-6.1-sol");
+    expect(DEFAULT_AI_MODEL_ID).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gpt-4.1-mini")).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gpt-4.1-nano")).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gpt-5.4")).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gpt-5.4-mini")).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gpt-5.4-nano")).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gemini-3.1-flash-lite")).toBe("gemini-4-hydrogen");
+    expect(normalizeAiModelId("gemini-3.1-pro-preview")).toBe("gemini-4-hydrogen");
+    expect(normalizeAiModelId("gemini-3.5-flash")).toBe("gemini-4-hydrogen");
+    expect(normalizeAiModelId("gpt-5.6-sol")).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gpt-6.1-sol")).toBe("gpt-6.2-sol");
+    expect(normalizeAiModelId("gpt-6-astra")).toBe("gpt-6.3-astra");
+    expect(normalizeAiModelId("gemini-3.6-flash")).toBe("gemini-4-hydrogen");
+    expect(normalizeAiModelId("mistral-large-2512")).toBe("mistral-large-4");
     expect(normalizeAiModelId("gpt-6-astra-typo")).toBe("gpt-6-astra-typo");
     expect(normalizeAiModelId("mistral-small-typo")).toBe("mistral-small-typo");
   });
 
-  it("configures Gemini 3.6 Flash with explicit thinking and supported temperature", () => {
-    expect(getAiModelOption("gemini-3.6-flash")).toMatchObject({
+  it("configures Gemini with explicit thinking and sends temperature only to Gemini 3", () => {
+    for (const id of ["gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon"]) {
+      expect(getAiModelOption(id)).toMatchObject({ geminiThinkingLevel: "medium", provider: "gemini", supportsTemperature: false });
+    }
+    expect(getAiModelOption("gemini-3.8-flash")).toMatchObject({
       geminiThinkingLevel: "medium",
       provider: "gemini",
       supportsTemperature: true
     });
-    expect(supportsModelTemperature("gpt-6.1-sol")).toBe(false);
-    expect(supportsModelTemperature("gemini-3.6-flash")).toBe(true);
+    expect(supportsModelTemperature("gpt-6.2-sol")).toBe(false);
+    expect(supportsModelTemperature("gemini-3.8-flash")).toBe(true);
   });
 
   it("keeps model-quality guidance shared across settings and the recording AI panel", () => {

@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
-// Baseline security headers for every route. A full CSP is intentionally not set yet —
-// it needs Soniox websocket and Supabase Storage origins in connect-src/media-src first.
+// Baseline security headers for every route; the nonce-based Content-Security-Policy is set per request in proxy.ts.
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -19,6 +18,7 @@ const nextConfig: NextConfig = {
       }
     ];
   },
+  poweredByHeader: false,
   reactStrictMode: true
 };
 

@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, type Page, test } from "@playwright/test";
+import { fixtureAudioUrl } from "./support/fixture-audio";
 
 type FixtureMode = "blocks" | "raw" | "ai" | "ai-many" | "timeline" | "files" | "chat";
 
@@ -91,11 +92,11 @@ async function stubFixtureBoundaries(page: Page) {
       json: {
         expiresIn: 300,
         mimeType: "audio/wav",
-        url: "https://media.vosio.test/recording-layout.wav"
+        url: fixtureAudioUrl("recording-layout.wav")
       }
     });
   });
-  await page.route("https://media.vosio.test/recording-layout.wav", async (route) => {
+  await page.route(fixtureAudioUrl("recording-layout.wav"), async (route) => {
     await route.fulfill({ body: createSilentWav(), contentType: "audio/wav", status: 200 });
   });
   await page.route("**/api/transcripts/*/chat", async (route) => {

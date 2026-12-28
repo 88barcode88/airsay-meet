@@ -198,7 +198,7 @@ function MobileAccount({ userEmail }: { userEmail: string }) {
     <section className="mobile-more-account">
       <div className="avatar">{getEmailInitials(userEmail)}</div>
       <div>
-        <strong>Vosio účet</strong>
+        <strong>Účet Airsay Meet</strong>
         <span>{userEmail}</span>
       </div>
       <form action={signOutAction} className="mobile-more-sign-out" data-navigation-guard="true">

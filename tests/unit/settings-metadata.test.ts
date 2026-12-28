@@ -146,23 +146,23 @@ describe("settings metadata", () => {
   });
 
   it("migrates removed AI models to the new provider defaults", () => {
-    expect(DEFAULT_AI_MODEL_ID).toBe("gpt-6.1-sol");
+    expect(DEFAULT_AI_MODEL_ID).toBe("gpt-6.2-sol");
 
     expect(getUserSettingsFromMetadata({
       [USER_SETTINGS_METADATA_KEY]: { defaultOpenaiModel: "gpt-4.1-mini" }
-    }).defaultOpenaiModel).toBe("gpt-6.1-sol");
+    }).defaultOpenaiModel).toBe("gpt-6.2-sol");
 
     expect(getUserSettingsFromMetadata({
       [USER_SETTINGS_METADATA_KEY]: { defaultOpenaiModel: "gpt-5.4" }
-    }).defaultOpenaiModel).toBe("gpt-6.1-sol");
+    }).defaultOpenaiModel).toBe("gpt-6.2-sol");
 
     expect(getUserSettingsFromMetadata({
       [USER_SETTINGS_METADATA_KEY]: { defaultOpenaiModel: "gpt-5.4-mini" }
-    }).defaultOpenaiModel).toBe("gpt-6.1-sol");
+    }).defaultOpenaiModel).toBe("gpt-6.2-sol");
 
     expect(getUserSettingsFromMetadata({
       [USER_SETTINGS_METADATA_KEY]: { defaultOpenaiModel: "gemini-3.5-flash" }
-    }).defaultOpenaiModel).toBe("gemini-3.6-flash");
+    }).defaultOpenaiModel).toBe("gemini-4-hydrogen");
   });
 
   it("rejects an unknown saved AI model instead of treating it as a valid default alias", () => {

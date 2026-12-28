@@ -122,7 +122,7 @@ function createSupabaseMock({
 function callRoute(id: string, body: unknown = validBody) {
   return POST(new Request(`https://vosio.test/api/recordings/${id}/markers`, {
     body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Origin: "https://vosio.test" },
     method: "POST"
   }) as never, {
     params: Promise.resolve({ recordingId: id })
@@ -133,7 +133,7 @@ function callRoute(id: string, body: unknown = validBody) {
 function callRouteWithRawBody(id: string, body: string) {
   return POST(new Request(`https://vosio.test/api/recordings/${id}/markers`, {
     body,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Origin: "https://vosio.test" },
     method: "POST"
   }) as never, {
     params: Promise.resolve({ recordingId: id })
@@ -145,6 +145,21 @@ beforeEach(() => {
 });
 
 describe("POST recording marker", () => {
+  it.each([
+    ["a missing origin", {}],
+    ["a sibling origin", { Origin: "https://evil.vosio.test" }],
+    ["a cross-site request", { Origin: "https://vosio.test", "Sec-Fetch-Site": "cross-site" }]
+  ])("rejects %s before auth even with a simple text/plain body", async (_label, headers) => {
+    const response = await POST(new Request(`https://vosio.test/api/recordings/${recordingId}/markers`, {
+      body: JSON.stringify(validBody),
+      headers: { "Content-Type": "text/plain", ...headers } as Record<string, string>,
+      method: "POST"
+    }) as never, { params: Promise.resolve({ recordingId }) });
+
+    expect(response.status).toBe(403);
+    expect(mocks.createClient).not.toHaveBeenCalled();
+  });
+
   it("denies reader/editor markers before any row lookup or insert", async () => {
     const mock = createSupabaseMock();
     mock.supabase.rpc.mockResolvedValue({ data: { ...NO_RECORDING_CAPABILITIES, read: true, editTitle: true, editSpeakers: true, editTaskStatus: true }, error: null });

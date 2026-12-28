@@ -17,7 +17,7 @@ const controlHitTargetStyles = readFileSync(
   "utf8"
 );
 
-describe("Vosio workspace content area", () => {
+describe("Airsay Meet workspace content area", () => {
   it("uses one main scroll owner for recording lists, detail documents and new recording", () => {
     expect(getContentAreaClassName({
       hasActiveRecording: false,

@@ -141,7 +141,7 @@ export function NewRecordingWorkspace({
           </summary>
           <div className="upload-console transcript-import-console">
             <p>
-              Vložte hotový přepis. Vosio ho uloží jako dokončený záznam a AI zpracování poběží
+              Vložte hotový přepis. Airsay Meet ho uloží jako dokončený záznam a AI zpracování poběží
               stejně jako u přepisů ze Sonioxu.
             </p>
             {captureSlots?.transcriptImport ?? <TranscriptImportForm captureScope={captureScope} captureRequestId={captureRequestId} redirectAfterImport="detail" />}

@@ -125,11 +125,11 @@ describe("automatic timeline orchestration", () => {
           `${generationKind}:authority-id`
         ),
         generationKind,
-        model: "gpt-6.1-sol",
+        model: "gpt-6.2-sol",
         provider: "openai",
         providerConfig: {
           provider: "openai",
-          provider_model: "gpt-6.1-sol",
+          provider_model: "gpt-6.2-sol",
           reasoning_effort: "medium",
           thinking_level: null
         },

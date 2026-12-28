@@ -92,7 +92,7 @@ function BrandBlock() {
     <div className="brand-block">
       <div>
         <LogoMark className="brand-logo" size={34} />
-        <strong>Vosio</strong>
+        <strong>Airsay Meet</strong>
       </div>
     </div>
   );
@@ -121,7 +121,7 @@ function UserCard({ userEmail }: { userEmail: string }) {
     <section className="user-card">
       <div className="avatar">{getEmailInitials(userEmail)}</div>
       <div>
-        <strong>Vosio účet</strong>
+        <strong>Účet Airsay Meet</strong>
         <span>{userEmail}</span>
       </div>
       <form action={signOutAction} className="sign-out-form" data-navigation-guard="true">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExtensionDocumentationSection } from "@/components/documentation-extension-section";
 import { McpDocumentationSection } from "@/components/documentation-mcp-section";
 
 type DocumentationSection = {
@@ -11,17 +12,17 @@ type DocumentationSection = {
 const documentationSections: DocumentationSection[] = [
   {
     body: [
-      "Vosio je pracovní audio workspace pro nahrávání, přepis a vytěžení callů. Hlavní objekt je vždy nahrávka: buď vznikne živě v aplikaci, nebo ji vložíte jako soubor z telefonu či počítače.",
+      "Airsay Meet je pracovní audio workspace pro nahrávání, přepis a vytěžení callů. Hlavní objekt je vždy nahrávka: buď vznikne živě v aplikaci, nebo ji vložíte jako soubor z telefonu či počítače.",
       "Aplikace ukládá audio a metadata do Supabase, přepis zpracovává přes Soniox a nad hotovým transcriptem vytváří AI výstupy jako shrnutí, úkoly, meeting notes, CRM poznámku, časovou osu nebo follow-up e-mail."
     ],
     id: "o-aplikaci",
-    kicker: "Jak Vosio funguje jako celek",
+    kicker: "Jak Airsay Meet funguje jako celek",
     title: "O aplikaci"
   },
   {
     body: [
       "Na stránce Nová nahrávka jsou dvě hlavní cesty: Nahrávat live a Nahrát soubor. Live režim ukládá audio a přepis, nebo jen textový live přepis bez audio zálohy; pro live audio platí samostatná ochranná politika.",
-      "Pro videohovor vyberte v nabídce sdílení konkrétní kartu prohlížeče s hovorem a zapněte sdílení jejího zvuku. Sdílení celého okna nebo obrazovky pro tento režim nestačí. Vosio spojí zvuk karty s mikrofonem.",
+      "Pro videohovor vyberte v nabídce sdílení konkrétní kartu prohlížeče s hovorem a zapněte sdílení jejího zvuku. Sdílení celého okna nebo obrazovky pro tento režim nestačí. Airsay Meet spojí zvuk karty s mikrofonem.",
       "Upload je určený pro existující audio a MP4 soubory podporované Sonioxem. Výsledný limit aplikace vychází z limitu připojeného Storage bucketu a z volby tarifu Supabase Auto, Free nebo Paid v Nastavení. Live audio může mít nižší zobrazený limit, například Audio do 128 MB + přepis. Globální projektový limit nelze bezpečně zjistit, proto se zobrazuje jako Nezjištěn."
     ],
     id: "nova-nahravka",
@@ -47,7 +48,7 @@ const documentationSections: DocumentationSection[] = [
   {
     body: [
       "Přepis vzniká ze Soniox jobu. U uploadu se používá async přepis (model Soniox v6), u live režimu realtime WebSocket s modelem zvoleným v Nastavení (výchozí Soniox realtime v6). Detail nahrávky umí kontrolovat dokončení jobu a u rozpracovaného přepisu průběžně polluje stav v otevřeném prohlížeči.",
-      "Pokud Soniox vrátí diarizaci, Vosio zobrazí přepis jako řádkovanou tabulku se sloupci čas, mluvčí a text. U mluvčích lze ručně doplnit jméno a roli Klient / Dodavatel / Nepřiřazeno; tyto údaje se uloží k transcriptu a AI je používá jako kontext."
+      "Pokud Soniox vrátí diarizaci, Airsay Meet zobrazí přepis jako řádkovanou tabulku se sloupci čas, mluvčí a text. U mluvčích lze ručně doplnit jméno a roli Klient / Dodavatel / Nepřiřazeno; tyto údaje se uloží k transcriptu a AI je používá jako kontext."
     ],
     id: "prepis",
     kicker: "Soniox, mluvčí a role",
@@ -112,6 +113,7 @@ const documentationSections: DocumentationSection[] = [
       "Lišta u spodního okraje ukazuje, jestli máte neuložené změny, jestli uložení selhalo (změny zůstanou ve formuláři) nebo jestli je vše uložené. Zrušit změny vrátí formulář do uloženého stavu. Motiv (Světlý nebo Tmavý) se uloží hned v tomto prohlížeči.",
       "Jazyk a přepis ukazuje použitý model Soniox pro živý přepis i pro nahrané soubory. Model pro soubory nastavuje správce instalace; pokud je neplatný, Nastavení na to upozorní.",
       "Automatické výstupy mají šest samostatných voleb: shrnutí, úkoly, zápis ze schůzky, CRM poznámka, navazující e-mail a časová osa. Když jsou všechny vypnuté, AI se samo nespustí. Vysvětlení live přepisu je viditelné přímo u nastavení. Technické informace mají vlastní sbalenou část; Diagnostika a využití zachovává podrobnosti pod Více informací."
+      ,"Část Připojené aplikace a rozšíření ukazuje vaše spárovaná rozšíření prohlížeče a připojené AI asistenty s datem spárování. Tlačítkem Odpojit po potvrzení jim okamžitě odeberete přístup."
       ,"Pro budoucí položky v Koši můžete zvolit 24 hodin, 7 dní nebo 30 dní. Výchozí volba je 30 dní a změna nemění termín položek, které už v Koši jsou. Usage ukazuje orientační AI a Soniox náklady; skutečné vyúčtování najdete u poskytovatelů."
     ],
     id: "nastaveni",
@@ -121,7 +123,7 @@ const documentationSections: DocumentationSection[] = [
   {
     body: [
       "Odkaz Kup mi kafe je dobrovolná podpora vývoje. Není to platba za používání aplikace, neodemyká funkce a není potřeba pro provoz vlastního nasazení.",
-      "Tlačítko otevírá externí Stripe Donate stránku autora. Vosio kvůli tomu nepotřebuje žádný další klíč ve Vercelu a samotná aplikace přes tento odkaz nezpracovává platební údaje."
+      "Tlačítko otevírá externí Stripe Donate stránku autora. Airsay Meet kvůli tomu nepotřebuje žádný další klíč ve Vercelu a samotná aplikace přes tento odkaz nezpracovává platební údaje."
     ],
     id: "kup-mi-kafe",
     kicker: "Dobrovolná podpora autora",
@@ -141,7 +143,7 @@ const documentationSections: DocumentationSection[] = [
   },
   {
     body: [
-      "Stránka Novinky v menu vysvětluje, co se ve Vosiu změnilo, a to jen z pohledu toho, co uvidíte. Změny můžete filtrovat podle druhu (Nové, Vylepšené, Opravené) a rozbalit podrobnosti. U položek s odkazem Ukázat v aplikaci se rovnou otevře příslušná stránka.",
+      "Stránka Novinky v menu vysvětluje, co se v Airsay Meet změnilo, a to jen z pohledu toho, co uvidíte. Změny můžete filtrovat podle druhu (Nové, Vylepšené, Opravené) a rozbalit podrobnosti. U položek s odkazem Ukázat v aplikaci se rovnou otevře příslušná stránka.",
       "Tečka u položky Novinky v menu znamená, že jste novinky ještě neotevřeli. Zmizí po otevření stránky."
     ],
     id: "novinky",
@@ -150,7 +152,7 @@ const documentationSections: DocumentationSection[] = [
   },
   {
     body: [
-      "Vosio je PWA, takže se na mobilu dá používat přes browser a instalovat jako aplikace. Mobilní režim je online-first, protože uploady, auth session a stavy přepisů musí být aktuální.",
+      "Airsay Meet je PWA, takže se na mobilu dá používat přes browser a instalovat jako aplikace. Mobilní režim je online-first, protože uploady, auth session a stavy přepisů musí být aktuální.",
       "Výsledný limit aplikace vychází z limitu aktuálně připojeného Storage bucketu a z volby tarifu Supabase Auto, Free nebo Paid v Nastavení. U live audia aplikace ukazuje vyřešený limit, například Audio do 128 MB + přepis, a ukládání audia ukončí s bezpečnostní rezervou, zatímco přepis pokračuje. Globální projektový limit nelze bezpečně zjistit a aplikace ho zobrazuje jako Nezjištěn."
     ],
     id: "mobil-limity",
@@ -165,7 +167,7 @@ export function DocumentationPanel({ mcpResourceUrl = null }: { mcpResourceUrl?:
     <section className="documentation-panel" data-utility-surface="documentation" aria-label="Dokumentace">
       <header className="documentation-header">
         <span>Dokumentace</span>
-        <h1>Jak Vosio funguje</h1>
+        <h1>Jak Airsay Meet funguje</h1>
         <p>Praktický přehled obrazovek, workflow a pravidel v aplikaci.</p>
       </header>
       <div className="documentation-layout">
@@ -176,6 +178,7 @@ export function DocumentationPanel({ mcpResourceUrl = null }: { mcpResourceUrl?:
               {section.title}
             </a>
           ))}
+          <a href="#rozsireni-prohlizece">Rozšíření prohlížeče</a>
           <a href="#pripojeni-ai-asistenta">Připojení AI asistenta</a>
         </nav>
 
@@ -191,6 +194,7 @@ export function DocumentationPanel({ mcpResourceUrl = null }: { mcpResourceUrl?:
               ))}
             </section>
           ))}
+          <ExtensionDocumentationSection />
           <McpDocumentationSection resourceUrl={mcpResourceUrl} />
           <p className="documentation-more"><Link href="/whats-new">Otevřít Novinky</Link></p>
         </div>

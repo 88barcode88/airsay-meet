@@ -20,7 +20,7 @@ const outputs: ManualAiOutputMetadata[] = [2, 3].map((index) => ({ id: `00000000
 function TimelineDeleteFixture() {
   const [metadata, setMetadata] = useState(outputs);
   return <RecordingCapabilityProvider capabilities={{ ...NO_RECORDING_CAPABILITIES, read: true, delete: true }}>
-    <TimelineContent activeTranscript={transcript} aiOutputs={[]} defaultAiModel="gpt-6.1-sol" markers={[]}
+    <TimelineContent activeTranscript={transcript} aiOutputs={[]} defaultAiModel="gpt-6.2-sol" markers={[]}
       outputMetadata={metadata} onOutputsRemoved={(ids) => setMetadata((previous) => previous.filter((item) => !ids.includes(item.id)))}
       onOpenMarker={vi.fn()} structuredItems={{ tasks: [], chapters: [], decisions: [], risks: [] }} />
   </RecordingCapabilityProvider>;

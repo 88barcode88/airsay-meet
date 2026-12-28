@@ -158,7 +158,7 @@ function FixtureShell({ children }: { children: ReactNode }) {
   return (
     <main className="workspace-shell">
       <aside aria-label="Fixture desktop navigation" className="sidebar">
-        <strong>Vosio E2E</strong>
+        <strong>Airsay Meet E2E</strong>
       </aside>
       <section className="content-area">
         <div className="workspace-content">

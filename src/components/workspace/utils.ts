@@ -135,7 +135,7 @@ export function getRecordingNextStepLabel(
   }
 
   if (activeRecording.status === "transcribing") {
-    return "Vosio kontroluje Soniox přepis.";
+    return "Airsay Meet kontroluje Soniox přepis.";
   }
 
   if (

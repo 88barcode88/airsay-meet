@@ -14,7 +14,7 @@ let container: HTMLDivElement;
 let root: Root;
 
 // PickerHarness mirrors controlled parent state while exposing serialized form fields.
-function PickerHarness({ model = "gpt-6.1-sol", effort = "medium", disabled = false, preservePreference = false }: {
+function PickerHarness({ model = "gpt-6.2-sol", effort = "medium", disabled = false, preservePreference = false }: {
   model?: string; effort?: AiReasoningEffort; disabled?: boolean; preservePreference?: boolean;
 }) {
   const [selection, setSelection] = useState(() => createAiModelSelection(model, effort));
@@ -78,7 +78,7 @@ describe("approved shared model picker", () => {
     const select = container.querySelector<HTMLSelectElement>("select")!;
     expect([...select.options].map((option) => option.value)).toEqual([...aiModelIds]);
     expect([...container.querySelectorAll('optgroup[label="OpenAI"] option')].map((option) => option.textContent))
-      .toEqual(["GPT-6.1 Sol", "GPT-6 Astra"]);
+      .toEqual(["GPT-6.2 Sol", "GPT-6.3 Astra"]);
     expect(container.querySelector('input[type="range"]')?.getAttribute("aria-valuetext")).toBe("Střední (medium)");
     expect(container.querySelector('input[type="range"]')?.getAttribute("name")).toBeNull();
     expect(new FormData(container.querySelector("form")!).get("reasoningEffort")).toBe("medium");
@@ -105,14 +105,14 @@ describe("approved shared model picker", () => {
     expect(new FormData(container.querySelector("form")!).get("reasoningEffort")).toBe("max");
   });
 
-  it.each(["gemini-3.6-flash", "gemini-3.8-flash", "mistral-small-2603", "mistral-large-2512"])(
+  it.each(["gemini-4-hydrogen", "gemini-3.8-flash", "mistral-small-2603", "mistral-large-4"])(
     "omits reasoning for %s and restores the separate OpenAI preference on return", async (model) => {
       await act(async () => root.render(<PickerHarness effort="max" />));
       await changeModel(model);
       expect(container.textContent).toContain("U tohoto modelu nelze uvažování nastavit.");
       expect(container.querySelector('input[type="range"]')).toBeNull();
       expect(new FormData(container.querySelector("form")!).has("reasoningEffort")).toBe(false);
-      await changeModel("gpt-6-astra");
+      await changeModel("gpt-6.3-astra");
       expect(container.querySelector('input[type="range"]')?.getAttribute("aria-valuetext")).toBe("Maximum (max)");
     }
   );
@@ -127,8 +127,8 @@ describe("approved shared model picker", () => {
     await act(async () => root.render(<PickerHarness disabled />));
     await pressReasoningKey("End");
     await pressLevel("Maximum (max)");
-    await changeModel("gpt-6-astra");
-    expect(container.querySelector<HTMLSelectElement>("select")?.value).toBe("gpt-6.1-sol");
+    await changeModel("gpt-6.3-astra");
+    expect(container.querySelector<HTMLSelectElement>("select")?.value).toBe("gpt-6.2-sol");
     expect(container.querySelector('input[type="range"]')?.getAttribute("aria-valuetext")).toBe("Střední (medium)");
   });
 
@@ -146,8 +146,8 @@ describe("approved shared model picker", () => {
   });
 
   it("retains legacy Astra-low defaults as a separate future preference", () => {
-    expect(createAiModelSelection("gpt-6-astra-low")).toEqual({ model: "gpt-6-astra", reasoningEffort: "low" });
-    expect(createAiModelSelection("gpt-5.6-terra")).toEqual({ model: "gpt-6.1-sol", reasoningEffort: "medium" });
+    expect(createAiModelSelection("gpt-6-astra-low")).toEqual({ model: "gpt-6.3-astra", reasoningEffort: "low" });
+    expect(createAiModelSelection("gpt-5.6-terra")).toEqual({ model: "gpt-6.2-sol", reasoningEffort: "medium" });
   });
 });
 
@@ -156,16 +156,16 @@ describe("manual AI picker request snapshots", () => {
     const fetchMock = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ job: { id: "accepted", status: "queued" } }), { status: 202 }));
     vi.stubGlobal("fetch", fetchMock);
     await mountManual();
-    await changeModel("gpt-6-astra");
+    await changeModel("gpt-6.3-astra");
     await pressReasoningKey("End");
     await runSummary();
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toMatchObject({
-      model: "gpt-6-astra", reasoningEffort: "max", processingType: "summary"
+      model: "gpt-6.3-astra", reasoningEffort: "max", processingType: "summary"
     });
-    await changeModel("gemini-3.6-flash");
+    await changeModel("gemini-4-hydrogen");
     await runSummary();
     const unsupportedBody = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
-    expect(unsupportedBody.model).toBe("gemini-3.6-flash");
+    expect(unsupportedBody.model).toBe("gemini-4-hydrogen");
     expect(unsupportedBody).not.toHaveProperty("reasoningEffort");
   });
 
@@ -176,16 +176,16 @@ describe("manual AI picker request snapshots", () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({ job: { id: "accepted", status: "queued" } }), { status: 202 }));
     vi.stubGlobal("fetch", fetchMock);
     await mountManual();
-    await changeModel("gpt-6-astra");
+    await changeModel("gpt-6.3-astra");
     await pressLevel("Maximum (max)");
     await runSummary();
-    await changeModel("gpt-6.1-sol");
+    await changeModel("gpt-6.2-sol");
     await pressLevel("Nízké (low)");
     await act(async () => rejectFirst(new Error("lost acknowledgement")));
     const bodies = fetchMock.mock.calls.map(([, request]) => JSON.parse(String(request.body)));
     expect(bodies).toHaveLength(2);
     expect(bodies[0]).toEqual(bodies[1]);
-    expect(bodies[0]).toMatchObject({ model: "gpt-6-astra", reasoningEffort: "max" });
+    expect(bodies[0]).toMatchObject({ model: "gpt-6.3-astra", reasoningEffort: "max" });
     expect(bodies[0].requestId).toBeTruthy();
   });
 });

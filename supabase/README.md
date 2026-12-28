@@ -16,7 +16,7 @@ The public source includes project sharing/capture/recovery, model/checklist for
 
 ## Fresh Project
 
-A new empty project must apply all 50 migrations in timestamp order:
+A new empty project must apply all 55 migrations in timestamp order:
 
 1. `20260617000000_initial_schema.sql`
 2. `20260804100000_add_evidence_locations.sql`
@@ -69,6 +69,10 @@ A new empty project must apply all 50 migrations in timestamp order:
 49. `20261103120100_access_list_member_email.sql`
 50. `20261103140000_checklist_delete_all_items.sql`
 51. `20261103200000_soniox_async_v6.sql`
+52. `20261104120000_decision_risk_group_delete.sql`
+53. `20261104160000_remove_trash_purge_24h_fence.sql`
+54. `20261106120000_vosio_mcp_capture_scope.sql`
+55. `20261228100000_december_ai_models.sql`
 
 The baseline alone is not the current schema. Preserve existing migration bytes and apply the complete ordered chain.
 

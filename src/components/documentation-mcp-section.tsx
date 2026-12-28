@@ -15,11 +15,11 @@ export function McpDocumentationSection({ resourceUrl }: { resourceUrl: string |
       </p>
       {resourceUrl ? (
         <>
-          <p>Adresa pro připojení této instalace Vosia:</p>
+          <p>Adresa pro připojení této instalace Airsay Meet:</p>
           <p><code className="documentation-mcp-address">{resourceUrl}</code></p>
           <ol className="documentation-steps">
             <li>V Claude nebo Codexu přidejte vlastní konektor (vlastní MCP server) a vložte adresu výše. V Claude Code ji zadáte příkazem <code>claude mcp add --transport http vosio {resourceUrl}</code>.</li>
-            <li>Otevře se přihlašovací stránka Vosia. Přihlaste se svým obvyklým účtem.</li>
+            <li>Otevře se přihlašovací stránka Airsay Meet. Přihlaste se svým obvyklým účtem.</li>
             <li>Na stránce souhlasu vyberte, co asistent smí: číst, nebo číst a upravovat. Pak přístup potvrďte.</li>
             <li>Vraťte se do Claude nebo Codexu. Asistent teď vidí vaše nahrávky a můžete se ho na ně ptát.</li>
           </ol>
@@ -34,7 +34,7 @@ export function McpDocumentationSection({ resourceUrl }: { resourceUrl: string |
       <h3>Bezpečnost</h3>
       <ul className="documentation-list">
         <li>Samotná adresa nic neodemyká. K nahrávkám se asistent dostane až po vašem přihlášení a souhlasu.</li>
-        <li>Vosio vás nikdy nepožádá o heslo ani klíč jinde než na své přihlašovací stránce.</li>
+        <li>Airsay Meet vás nikdy nepožádá o heslo ani klíč jinde než na své přihlašovací stránce.</li>
         <li>Žádné klíče ani tokeny nikam nekopírujte. Připojení je nepotřebuje.</li>
         <li>Máte podezření, že se připojil někdo cizí, nebo už asistenta nepoužíváte? Připojení odeberte.</li>
       </ul>

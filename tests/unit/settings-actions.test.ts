@@ -96,7 +96,7 @@ describe("settings form", () => {
           autoTimelineAfterTranscription: true,
           autoProcessingTypes: ["summary", "action_items"],
           automaticOutputTypes: [],
-          defaultOpenaiModel: "gpt-6.1-sol",
+          defaultOpenaiModel: "gpt-6.2-sol",
           outputLanguage: "cs",
           sonioxRegion: "eu",
           sonioxRealtimeLanguage: "de",

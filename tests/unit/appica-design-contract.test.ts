@@ -123,7 +123,7 @@ describe("Appica-inspired design contract", () => {
       .toBeLessThan(settingsPanel.indexOf("<form action={disableSave"));
     expect(loginPage).toContain('className="auth-layout"');
     expect(loginPage).toContain('className="auth-intro"');
-    expect(logoMark).toContain('fill="#F7F8FA"');
+    expect(logoMark).toContain('fill="#141414"');
     expect(logoMark).not.toMatch(/#38D9D0|#48D597/iu);
   });
 

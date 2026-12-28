@@ -22,7 +22,7 @@ export function ConfigurationDiagnostics({
   return (
     <main className={styles.page} data-utility-surface="configuration">
       <section aria-labelledby="configuration-title" className={styles.card}>
-        <p className={styles.eyebrow}>Vosio · {environmentLabels[environment]}</p>
+        <p className={styles.eyebrow}>Airsay Meet · {environmentLabels[environment]}</p>
         <h1 id="configuration-title">Konfigurace aplikace</h1>
 
         {ready ? (
@@ -34,7 +34,7 @@ export function ConfigurationDiagnostics({
           <>
             <div className={styles.status} data-state="missing" role="status">
               <strong>Chybí veřejná konfigurace Supabase.</strong>
-              <p>Vosio se nemůže bezpečně připojit, dokud nejsou doplněné tyto proměnné:</p>
+              <p>Airsay Meet se nemůže bezpečně připojit, dokud nejsou doplněné tyto proměnné:</p>
             </div>
             <ul className={styles.variables} aria-label="Chybějící veřejné proměnné">
               {missingNames.map((name) => (

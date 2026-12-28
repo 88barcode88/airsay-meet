@@ -26,7 +26,7 @@ async function assertPickerGeometry(page: Page, picker: Locator) {
   expect(result.overflow).toBeLessThanOrEqual(1);
   expect(result.focusableRange).toBeGreaterThanOrEqual(0);
   const ids = await picker.locator("select option").evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
-  expect(ids.filter((id) => id.startsWith("gpt-"))).toEqual(["gpt-6.1-sol", "gpt-6-astra"]);
+  expect(ids.filter((id) => id.startsWith("gpt-"))).toEqual(["gpt-6.2-sol", "gpt-6.3-astra"]);
   expect(ids).toContain("gemini-3.8-flash");
   expect(ids).toContain("mistral-small-2603");
   await expect(page.locator('input[name="aiTemperature"][type="range"]')).toHaveCount(0);
@@ -63,12 +63,12 @@ for (const theme of ["light", "dark"] as const) {
     const model = picker.getByRole("combobox");
     const slider = picker.getByRole("slider");
     for (const effort of ["medium", "xhigh", "max", "low"] as const) {
-      await model.selectOption(effort === "low" ? "gpt-6-astra" : "gpt-6.1-sol");
+      await model.selectOption(effort === "low" ? "gpt-6.3-astra" : "gpt-6.2-sol");
       await chooseEffort(slider, effort);
       const before = bodies.length;
       await page.locator(".quick-grid").getByRole("button", { name: /^Shrnutí/ }).click();
       await expect.poll(() => bodies.length).toBe(before + 1);
-      expect(bodies.at(-1)).toMatchObject({ model: effort === "low" ? "gpt-6-astra" : "gpt-6.1-sol", reasoningEffort: effort, processingType: "summary" });
+      expect(bodies.at(-1)).toMatchObject({ model: effort === "low" ? "gpt-6.3-astra" : "gpt-6.2-sol", reasoningEffort: effort, processingType: "summary" });
     }
     await model.selectOption("gemini-3.8-flash");
     await expect(picker.getByRole("slider")).toHaveCount(0);
@@ -83,7 +83,7 @@ for (const theme of ["light", "dark"] as const) {
     await assertPickerGeometry(page, settingsPicker);
     await settingsPicker.screenshot({ path: testInfo.outputPath(`settings-A-${theme}.png`) });
     await page.screenshot({ fullPage: true, path: testInfo.outputPath(`settings-surface-A-${theme}.png`) });
-    await settingsPicker.getByRole("combobox").selectOption("gpt-6-astra");
+    await settingsPicker.getByRole("combobox").selectOption("gpt-6.3-astra");
     await chooseEffort(settingsPicker.getByRole("slider"), "xhigh");
     await settingsPicker.getByRole("combobox").selectOption("mistral-small-2603");
     await expect(settingsPicker.getByRole("slider")).toHaveCount(0);
@@ -92,7 +92,7 @@ for (const theme of ["light", "dark"] as const) {
       return { model: data.get("defaultOpenaiModel"), effort: data.get("defaultReasoningEffort") };
     });
     expect(formData).toEqual({ model: "mistral-small-2603", effort: "xhigh" });
-    await settingsPicker.getByRole("combobox").selectOption("gpt-6.1-sol");
+    await settingsPicker.getByRole("combobox").selectOption("gpt-6.2-sol");
     await expect(settingsPicker.getByRole("slider")).toHaveAttribute("aria-valuetext", /\(xhigh\)/);
     await page.getByRole("button", { name: "Uložit nastavení" }).click();
     await expect(page.locator("fieldset[data-settings-fields]")).toHaveAttribute("disabled", "");
@@ -123,7 +123,7 @@ for (const theme of ["light", "dark"] as const) {
     await assertPickerGeometry(page, picker);
     await picker.screenshot({ path: testInfo.outputPath(`chat-A-${theme}.png`) });
     await page.screenshot({ fullPage: true, path: testInfo.outputPath(`chat-surface-A-${theme}.png`) });
-    await picker.getByRole("combobox").selectOption("gpt-6.1-sol");
+    await picker.getByRole("combobox").selectOption("gpt-6.2-sol");
     if (testInfo.project.name === "mobile-chrome") {
       const slider = picker.getByRole("slider");
       const box = (await slider.boundingBox())!;
@@ -135,7 +135,7 @@ for (const theme of ["light", "dark"] as const) {
     await page.getByLabel("Dotaz k přepisu").fill("Co je další krok?");
     await page.getByRole("button", { name: "Odeslat", exact: true }).click();
     await expect.poll(() => bodies.length).toBe(1);
-    expect(bodies[0]).toMatchObject({ model: "gpt-6.1-sol", reasoningEffort: "max", question: "Co je další krok?" });
+    expect(bodies[0]).toMatchObject({ model: "gpt-6.2-sol", reasoningEffort: "max", question: "Co je další krok?" });
     await expect(picker.getByRole("combobox")).toBeEnabled();
     await picker.getByRole("combobox").selectOption("gemini-3.8-flash");
     await expect(picker.getByRole("slider")).toHaveCount(0);
