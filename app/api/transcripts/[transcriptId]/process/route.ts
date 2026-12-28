@@ -2,7 +2,7 @@ import { after, NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { runManualAiJob } from "@/lib/ai/manual-processing.server";
 import { getAiProviderConfigurationError } from "@/lib/env.server";
-import { aiModelIds, aiReasoningEfforts, legacyAiModelOptions, resolveNewAiModelSelection, DEFAULT_AI_MODEL_ID, getAiModelOption, resolveAiModelExecution, type AiProviderId } from "@/lib/model-options";
+import { aiModelIds, aiReasoningEfforts, isGeminiSamplingSupported, legacyAiModelOptions, resolveKnownAiModelSelection, resolveNewAiModelSelection, DEFAULT_AI_MODEL_ID, getAiModelOption, resolveAiModelExecution, type AiProviderId } from "@/lib/model-options";
 import { resolveRecordingCapabilities } from "@/lib/recording-sharing/resolve-capabilities";
 import {
   quickPromptProcessingTypes,
@@ -131,7 +131,7 @@ function createProviderConfigSnapshot(input: {
   legacy?: boolean;
 }) {
   const modelOption = input.legacy ? getAiModelOption(input.model)
-    : resolveNewAiModelSelection(input.model, input.reasoningEffort);
+    : resolveKnownAiModelSelection(input.model, input.reasoningEffort);
   if (!modelOption) {
     throw new Error("Invalid AI model profile.");
   }
@@ -142,7 +142,7 @@ function createProviderConfigSnapshot(input: {
     provider_model: modelOption.providerModel,
     response_format: input.outputSchema ? "json_schema" : "text",
     temperature: input.legacy ? input.temperature : 0.3,
-    ...(!input.legacy && provider === "gemini" ? { sampling_temperature_supported: true } : {}),
+    ...(!input.legacy && isGeminiSamplingSupported(modelOption) ? { sampling_temperature_supported: true } : {}),
     ...(modelOption?.reasoningEffort ? { reasoning_effort: modelOption.reasoningEffort } : {}),
     ...(modelOption?.geminiThinkingLevel ? { thinking_level: modelOption.geminiThinkingLevel } : {})
   };
@@ -256,8 +256,8 @@ export async function POST(request: NextRequest, context: RouteContext) {
         outputSchema: existingJob.prompt_output_schema_snapshot,
         temperature: body.data.temperature ?? 0.2,
         reasoningEffort: body.data.reasoningEffort,
-        legacy: legacyAiModelOptions.some((option) => option.id === existingJob.model && option.provider === "openai")
-          || (existingJob.provider === "gemini" && !(existingJob.provider_config as Record<string, unknown>)?.sampling_temperature_supported)
+        legacy: legacyAiModelOptions.some((option) => option.id === existingJob.model && option.provider === "openai" && !option.reasoningEfforts)
+          || (existingJob.provider === "gemini" && !existingJob.model.startsWith("gemini-4-") && !(existingJob.provider_config as Record<string, unknown>)?.sampling_temperature_supported)
           || (existingJob.provider === "mistral" && (existingJob.provider_config as Record<string, unknown>)?.temperature !== 0.3)
       });
       return isSameAcceptedRequest(existingJob, {

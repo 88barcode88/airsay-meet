@@ -79,7 +79,7 @@ describe("extension pairing: discovery and permission errors", () => {
     expect((await readPairing()).status).toBe("unpaired");
   });
 
-  it("reports a non-Vosio address and a bridge that is switched off (404)", async () => {
+  it("reports a non-Airsay Meet address and a bridge that is switched off (404)", async () => {
     server.intercept = () => new Response("nope", { status: 404 });
     await expect(discover(WEB)).rejects.toMatchObject({ code: "not_vosio" });
   });
@@ -109,7 +109,7 @@ describe("extension pairing: discovery and permission errors", () => {
     server.intercept = (route) => (route.endsWith("/capture/config") ? new Response(JSON.stringify({ error: { code: "not_found", message: "x" } }), { status: 404 }) : undefined);
     const step = await startPairing(WEB);
     const result = await continuePairing(discoveryOf(step));
-    expect(result).toMatchObject({ kind: "error", message: expect.stringContaining("Aktualizujte Vosio") });
+    expect(result).toMatchObject({ kind: "error", message: expect.stringContaining("Aktualizujte Airsay Meet") });
     expect((await readPairing()).status).toBe("unpaired");
     expect(server.grant.revoked).toBe(true);
   });
@@ -117,7 +117,7 @@ describe("extension pairing: discovery and permission errors", () => {
   it("explains the denied web origin permission and does not call the server", async () => {
     chromeStub.permissions.prompt = () => false;
     const step = await startPairing(WEB);
-    expect(step).toMatchObject({ kind: "error", message: expect.stringContaining("Bez přístupu k webu Vosia") });
+    expect(step).toMatchObject({ kind: "error", message: expect.stringContaining("Bez přístupu k webu Airsay Meet") });
     expect(server.calls).toEqual([]);
   });
 
@@ -212,13 +212,13 @@ describe("extension pairing: tokens, refresh and states", () => {
     expect(server.refreshes).toBe(1);
   });
 
-  it("goes to the disconnected state when refresh after a 401 is rejected (revoked in Vosio)", async () => {
+  it("goes to the disconnected state when refresh after a 401 is rejected (revoked in Airsay Meet)", async () => {
     server.grant.revoked = true;
     await expect(capturePost("/config", {})).rejects.toBeInstanceOf(NeedsPairingError);
     const pairing = await readPairing();
     expect(pairing.status).toBe("disconnected");
     expect(pairing.accessToken).toBeNull();
-    expect(describeStatus("disconnected")).toBe("Odpojeno ve Vosiu");
+    expect(describeStatus("disconnected")).toBe("Odpojeno v Airsay Meet");
   });
 
   it("recovers from a lost refresh response by requiring a new pairing (no silent replay)", async () => {

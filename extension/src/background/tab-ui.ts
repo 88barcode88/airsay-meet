@@ -32,12 +32,12 @@ export async function refreshToolbar(tabStates: Record<number, MeetingState>, ta
     const url = tabUrls[tabId] ?? (await chrome.tabs.get(tabId).catch(() => null))?.url ?? "";
     const meeting = settings.mode !== "off" && url !== "" && isMeetingTab(url, state?.inCall ?? false, customHosts);
     if (active) {
-      await applyToTab(tabId, "REC", COLORS.recording, active.tabId === tabId ? "Vosio – nahrává se (otevřete okno pro zastavení)" : "Vosio – probíhá nahrávání jiné karty", POPUP_PATH);
+      await applyToTab(tabId, "REC", COLORS.recording, active.tabId === tabId ? "Airsay Meet – nahrává se (otevřete okno pro zastavení)" : "Airsay Meet – probíhá nahrávání jiné karty", POPUP_PATH);
     } else if (meeting) {
       const direct = settings.mode === "auto" && paired && noticeAccepted;
-      await applyToTab(tabId, "●", COLORS.ready, direct ? "Vosio – kliknutím spustíte nahrávání schůzky" : "Vosio – schůzka rozpoznána", direct ? "" : POPUP_PATH);
+      await applyToTab(tabId, "●", COLORS.ready, direct ? "Airsay Meet – kliknutím spustíte nahrávání schůzky" : "Airsay Meet – schůzka rozpoznána", direct ? "" : POPUP_PATH);
     } else {
-      await applyToTab(tabId, globalText, globalColor, "Vosio", POPUP_PATH);
+      await applyToTab(tabId, globalText, globalColor, "Airsay Meet", POPUP_PATH);
     }
   }
 }

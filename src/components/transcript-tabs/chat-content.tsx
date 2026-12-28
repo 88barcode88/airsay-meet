@@ -454,7 +454,7 @@ export function ChatContent({ activeTranscriptId, isActive = true, defaultModel,
         {visiblePending ? <li className="recording-chat-turn recording-chat-turn-pending">
           <div className="recording-chat-question"><strong className="visually-hidden">Vy</strong><p>{visiblePending.question}</p></div>
           <div className="recording-chat-answer">
-            <header><strong>Vosio AI</strong><small>{getModelLabel(visiblePending.model)}</small></header>
+            <header><strong>Airsay Meet AI</strong><small>{getModelLabel(visiblePending.model)}</small></header>
             {isSubmitting ? <ChatAnswering /> : <p>Odeslání zatím není potvrzené. Ověřte stav nebo zopakujte původní odeslání.</p>}
           </div>
         </li> : null}
@@ -534,7 +534,7 @@ function ChatTurn({
     <li className={`recording-chat-turn recording-chat-turn-${turn.status}`}>
       <div className="recording-chat-question"><strong className="visually-hidden">Vy</strong><p>{turn.question}</p></div>
       <div className="recording-chat-answer">
-        <header><strong>Vosio AI</strong><small>{getModelLabel(turn.model)}</small></header>
+        <header><strong>Airsay Meet AI</strong><small>{getModelLabel(turn.model)}</small></header>
         {turn.status === "queued" || turn.status === "running" ? <ChatAnswering /> : null}
         {turn.status === "failed" || turn.status === "interrupted" ? <p role="alert">{turn.safeError ?? "Chat nedokončil odpověď."}</p> : null}
         {markdown.length > 0 ? <div className="ai-markdown-preview recording-chat-markdown">

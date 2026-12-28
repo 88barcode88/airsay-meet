@@ -43,7 +43,7 @@ export async function capturePost<T>(path: string, body: unknown): Promise<T> {
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       });
     } catch {
-      throw new CaptureApiError(0, "network", "Server Vosia je nedostupný.");
+      throw new CaptureApiError(0, "network", "Server Airsay Meet je nedostupný.");
     }
     if (response.status === 401) {
       if (attempt === 0) {
@@ -61,7 +61,7 @@ export async function capturePost<T>(path: string, body: unknown): Promise<T> {
     }
     return payload as T;
   }
-  throw new CaptureApiError(0, "network", "Server Vosia je nedostupný.");
+  throw new CaptureApiError(0, "network", "Server Airsay Meet je nedostupný.");
 }
 
 // Validates the /capture/config payload and returns the typed config.
@@ -118,7 +118,7 @@ export async function finishPairing(discovery: Discovery): Promise<PairingState>
     // An installation without the capture endpoints answers /capture/config with 404.
     if (error instanceof CaptureApiError && error.status === 404) throw new PairingError("unsupported", UNSUPPORTED_MESSAGE);
     if (error instanceof CaptureApiError && error.status === 403) {
-      throw new CaptureApiError(403, error.code, "Vosio nepovolilo rozšíření tohoto původu. Zkontrolujte ID rozšíření v nastavení připojení.");
+      throw new CaptureApiError(403, error.code, "Airsay Meet nepovolil rozšíření tohoto původu. Zkontrolujte ID rozšíření v nastavení připojení.");
     }
     throw error;
   }

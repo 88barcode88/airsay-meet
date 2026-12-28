@@ -279,7 +279,7 @@ describe("capture limits and conflicts", () => {
     expect((await call(`/recordings/${recordingId}/status`)).json).toMatchObject({ status: "uploaded", captureRevision: 1, transcriptionState: null });
     expect((await registerParts(recordingId, row.revision, [10], false)).json).toMatchObject({ error: { code: "revision_conflict" } });
   });
-  it("answers 410 for a recording deleted in Vosio on every step", async () => {
+  it("answers 410 for a recording deleted in Airsay Meet on every step", async () => {
     const recordingId = await createRecording(); sim.recordings.get(recordingId)!.status = "deleted";
     for (const [path, body] of [["parts", { captureRevision: 0, mimeType: "audio/webm", parts: [{ index: 0, sizeBytes: 5 }] }], ["complete", { requestId: nextUuid(), captureRevision: 0, durationSeconds: 5, partCount: 1 }], ["status", {}]] as const) {
       const { response, json } = await call(`/recordings/${recordingId}/${path}`, body); expect(response.status).toBe(410); expect(json).toMatchObject({ error: { code: "recording_deleted" } });

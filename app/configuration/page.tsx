@@ -4,7 +4,7 @@ import { getPublicEnvironmentIssues } from "@/lib/env";
 import { getInstallationEnvironment } from "@/lib/installation-status.server";
 
 export const metadata: Metadata = {
-  title: "Konfigurace aplikace | Vosio"
+  title: "Konfigurace aplikace | Airsay Meet"
 };
 
 // ConfigurationPage renders public-only setup diagnostics without loading a Supabase client.

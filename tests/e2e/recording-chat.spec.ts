@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, test } from "@playwright/test";
+import { fixtureAudioUrl } from "./support/fixture-audio";
 
 const transcriptId = "00000000-0000-4000-8000-000000000301";
 
@@ -107,9 +108,9 @@ test("chat persists the selected model and opens its verified evidence through t
   });
   await page.route("**/api/recordings/*/audio", async (route) => route.fulfill({
     contentType: "application/json",
-    json: { expiresIn: 300, mimeType: "audio/wav", url: "https://media.vosio.test/chat.wav" }
+    json: { expiresIn: 300, mimeType: "audio/wav", url: fixtureAudioUrl("chat.wav") }
   }));
-  await page.route("https://media.vosio.test/chat.wav", async (route) => route.fulfill({
+  await page.route(fixtureAudioUrl("chat.wav"), async (route) => route.fulfill({
     body: Buffer.from("UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=", "base64"),
     contentType: "audio/wav"
   }));
@@ -141,19 +142,19 @@ test("chat persists the selected model and opens its verified evidence through t
   await expect(page.getByRole("tab", { name: "Chat" })).toHaveAttribute("aria-selected", "true");
   await page.locator(".recording-chat-model-settings > summary").click();
   const modelPicker = page.locator(".recording-chat-content").getByRole("combobox");
-  await expect(modelPicker).toHaveValue("gpt-6.1-sol");
-  await modelPicker.selectOption("gpt-6-astra");
+  await expect(modelPicker).toHaveValue("gpt-6.2-sol");
+  await modelPicker.selectOption("gpt-6.3-astra");
   await page.locator(".recording-chat-content").getByRole("slider").focus();
   await page.locator(".recording-chat-content").getByRole("slider").press("Home");
   await page.getByLabel("Dotaz k přepisu").fill("Jaký je další krok?");
   await page.getByRole("button", { name: "Odeslat" }).click();
   await expect(page.getByText("E2E CHAT SENTINEL")).toBeVisible();
-  expect(postedBody).toMatchObject({ model: "gpt-6-astra", question: "Jaký je další krok?", reasoningEffort: "low" });
+  expect(postedBody).toMatchObject({ model: "gpt-6.3-astra", question: "Jaký je další krok?", reasoningEffort: "low" });
 
   await page.reload();
   await expect(page.getByRole("tab", { name: "Chat" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("E2E CHAT SENTINEL")).toBeVisible();
-  await expect(page.locator(".recording-chat-answer header small")).toHaveText("GPT-6 Astra");
+  await expect(page.locator(".recording-chat-answer header small")).toHaveText("GPT-6.3 Astra");
   await expect(page.locator(".recording-audio-element")).toHaveAttribute("src", /chat\.wav/u);
   await page.getByRole("button", { name: /Otevřít ověřený důkaz v 00:08/u }).click();
   await expect(page.getByRole("tab", { name: "Přepis" })).toHaveAttribute("aria-selected", "true");

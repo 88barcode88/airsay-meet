@@ -220,7 +220,7 @@ describe("upload queue: failures and retries", () => {
     expect(store.sessions.size).toBe(0);
   });
 
-  it("stops retrying when the recording was deleted in Vosio (410) and keeps the local copy for download/delete", async () => {
+  it("stops retrying when the recording was deleted in Airsay Meet (410) and keeps the local copy for download/delete", async () => {
     await makeSession();
     once("/parts", () => {
       server.recordings.get("rec-1")!.deleted = true;
@@ -342,7 +342,7 @@ describe("upload queue: failures and retries", () => {
     expect(server.putCount).toBe(0);
   });
 
-  it("does not keep or open a detail URL outside the Vosio web origin", async () => {
+  it("does not keep or open a detail URL outside the Airsay Meet web origin", async () => {
     await makeSession([10]);
     server.intercept = async (route) => {
       if (!route.endsWith("/complete")) return undefined;

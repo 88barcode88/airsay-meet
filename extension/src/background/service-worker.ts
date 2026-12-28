@@ -43,8 +43,8 @@ function notify(id: string, title: string, message: string): void {
 }
 
 uploadHooks.onChange = scheduleRefresh;
-uploadHooks.onDone = (entry) => notify(entry.detailUrl ? `open:${entry.detailUrl}` : "done", "Uloženo ve Vosiu", `${entry.title} – přepis se zpracovává. Kliknutím otevřete nahrávku.`);
-uploadHooks.onPairingNeeded = () => notify("pairing", "Vosio: je potřeba znovu spárovat", "Nahrávky čekají na odeslání. Otevřete nastavení rozšíření a přihlaste se znovu.");
+uploadHooks.onDone = (entry) => notify(entry.detailUrl ? `open:${entry.detailUrl}` : "done", "Uloženo v Airsay Meet", `${entry.title} – přepis se zpracovává. Kliknutím otevřete nahrávku.`);
+uploadHooks.onPairingNeeded = () => notify("pairing", "Airsay Meet: je potřeba znovu spárovat", "Nahrávky čekají na odeslání. Otevřete nastavení rozšíření a přihlaste se znovu.");
 
 chrome.notifications.onClicked.addListener((id) => {
   if (id.startsWith("open:")) void chrome.tabs.create({ url: id.slice(5) });
@@ -57,7 +57,7 @@ async function restrictStorageAccess(): Promise<void> {
   try {
     await chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
   } catch (error) {
-    console.warn("Vosio: storage access level could not be restricted", error);
+    console.warn("Airsay Meet: storage access level could not be restricted", error);
   }
 }
 
@@ -79,7 +79,7 @@ let readyPromise: Promise<void> | null = null;
 function whenReady(): Promise<void> {
   readyPromise ??= init().catch((error: unknown) => {
     readyPromise = null;
-    console.error("Vosio: service worker initialization failed", error);
+    console.error("Airsay Meet: service worker initialization failed", error);
     throw error;
   });
   return readyPromise;
@@ -109,7 +109,7 @@ async function promptUser(reason: string): Promise<void> {
   try {
     await chrome.action.openPopup();
   } catch {
-    notify("prompt", "Vosio", reason);
+    notify("prompt", "Airsay Meet", reason);
   }
 }
 
@@ -125,11 +125,11 @@ async function handleActionClick(tab: { id?: number; url?: string; title?: strin
   try {
     streamId = await streamPromise;
   } catch {
-    notify("capture", "Vosio", "Zvuk této karty nelze zachytit. Zkuste kartu se schůzkou.");
+    notify("capture", "Airsay Meet", "Zvuk této karty nelze zachytit. Zkuste kartu se schůzkou.");
     return;
   }
   const result = await startFromTab({ id: tab.id, url: tab.url, title: tab.title }, streamId);
-  if (!result.ok) notify("capture", "Vosio – nahrávání se nespustilo", result.error ?? "Neznámá chyba.");
+  if (!result.ok) notify("capture", "Airsay Meet – nahrávání se nespustilo", result.error ?? "Neznámá chyba.");
 }
 
 chrome.action.onClicked.addListener((tab) => {
@@ -158,9 +158,9 @@ chrome.commands.onCommand.addListener((command, tab) => {
       return;
     }
     const streamId = await streamPromise.catch(() => null);
-    if (!streamId) return notify("capture", "Vosio", "Zvuk této karty nelze zachytit.");
+    if (!streamId) return notify("capture", "Airsay Meet", "Zvuk této karty nelze zachytit.");
     const result = await startFromTab({ id: tab.id, url: tab.url, title: tab.title }, streamId);
-    if (!result.ok) notify("capture", "Vosio – nahrávání se nespustilo", result.error ?? "Neznámá chyba.");
+    if (!result.ok) notify("capture", "Airsay Meet – nahrávání se nespustilo", result.error ?? "Neznámá chyba.");
   })();
 });
 
@@ -175,7 +175,7 @@ async function handleMeetingState(tabId: number, url: string, state: MeetingStat
   if (active?.tabId === tabId && previous?.inCall && !state.inCall) await controller.handleLeftCall(tabId);
   const settings = await loadSettings();
   const newlyDetected = !previous && !active && settings.meetingNotifications && settings.mode !== "off" && isMeetingTab(url, state.inCall, await customHosts());
-  if (newlyDetected && (await readPairing()).status === "paired") notify(`meeting-${tabId}`, "Vosio: schůzka zjištěna", "Kliknutím na ikonu rozšíření spustíte nahrávání.");
+  if (newlyDetected && (await readPairing()).status === "paired") notify(`meeting-${tabId}`, "Airsay Meet: schůzka zjištěna", "Kliknutím na ikonu rozšíření spustíte nahrávání.");
   scheduleRefresh();
 }
 

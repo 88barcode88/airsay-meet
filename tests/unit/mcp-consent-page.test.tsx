@@ -19,7 +19,7 @@ const extensionId = "abcdefghijklmnopabcdefghijklmnop";
 const nonce = "n".repeat(43);
 // Render the consent page for a synthetic pending request.
 async function consent(scopes: string[], redirectUri: string) {
-  mocks.pending.mockResolvedValue({ nonce, clientName: "Vosio rozšíření prohlížeče", pending: { id: "request", status: "pending", redirectUri, scopes } });
+  mocks.pending.mockResolvedValue({ nonce, clientName: "Rozšíření Airsay Meet", pending: { id: "request", status: "pending", redirectUri, scopes } });
   return renderToStaticMarkup(await ConsentPage({ searchParams: Promise.resolve({ request: "request" }) }));
 }
 
@@ -48,7 +48,7 @@ describe("MCP connections labels", () => {
     expect(mcpConnectionTypeLabel(["vosio:read"])).toBe("Čtení");
   });
   it("renders the extension label and ID on the connections page", async () => {
-    mocks.connections.mockResolvedValue({ nonce, connections: [{ id: "a", clientName: "Vosio", scopes: ["vosio:capture"], extensionId }, { id: "b", clientName: "Codex", scopes: ["vosio:read"] }] });
+    mocks.connections.mockResolvedValue({ nonce, connections: [{ id: "a", clientName: "Airsay Meet", scopes: ["vosio:capture"], extensionId }, { id: "b", clientName: "Codex", scopes: ["vosio:read"] }] });
     const html = renderToStaticMarkup(await ConnectionsPage());
     expect(html).toContain("Rozšíření prohlížeče – nahrávání"); expect(html).toContain(`ID rozšíření ${extensionId}`); expect(html).toContain("Codex · Čtení");
   });

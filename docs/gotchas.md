@@ -530,7 +530,7 @@ Souborovy import hotoveho prepisu prijima `.txt`, `.md` a `.docx`. Legacy `.doc`
 
 ## DevTools CSP šum z rozšíření
 
-Vosio nastavuje v `next.config.ts` základní bezpečnostní hlavičky (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` s mikrofonem jen pro vlastní origin), ale plnou `Content-Security-Policy` zatím ne — vyžadovala by whitelisting Soniox WebSocket a Supabase Storage originů v `connect-src`/`media-src`. Pokud DevTools hlásí blokované `eval` společně se zdroji jako MetaMask, DeepL, překladače nebo `lockdown-install.js`, jde typicky o injektovaný kód rozšíření prohlížeče. Ověřuj to proti response headers a v čistém profilu bez rozšíření; skutečná CSP chyba Vosio by se měla projevit i bez rozšíření.
+Základní bezpečnostní hlavičky nastavuje `next.config.ts`, `Content-Security-Policy` pro každý požadavek `proxy.ts` (`src/lib/security/content-security-policy.ts`). Skripty potřebují jednorázový nonce, který si Next.js čte z hlavičky požadavku; stránka proto musí být dynamická. Nová vnější adresa volaná z prohlížeče se musí přidat do `connect-src`/`media-src`, jinak ji prohlížeč zablokuje. Stránky `/mcp/*` nemají `form-action`, protože souhlas končí přesměrováním na adresu klienta. Pokud DevTools hlásí blokované `eval` společně se zdroji jako MetaMask, DeepL, překladače nebo `lockdown-install.js`, jde typicky o injektovaný kód rozšíření prohlížeče. Ověřuj to proti response headers a v čistém profilu bez rozšíření; skutečná CSP chyba Vosio by se měla projevit i bez rozšíření.
 
 ## Rate limiting je in-memory, per instance
 

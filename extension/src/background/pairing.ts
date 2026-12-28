@@ -35,31 +35,31 @@ export class NeedsPairingError extends Error {
 }
 
 // Message for installations whose server does not know the capture scope/endpoints yet (detected by DCR, authorize or /capture/config).
-export const UNSUPPORTED_MESSAGE = "Tato verze Vosia ještě nepodporuje rozšíření prohlížeče. Aktualizujte Vosio.";
-const UNSUPPORTED_REGISTRATION_MESSAGE = "Vosio pravděpodobně nepodporuje rozšíření prohlížeče – aktualizujte ho, nebo ověřte, že je zapnuté připojení MCP/OAuth.";
+export const UNSUPPORTED_MESSAGE = "Tato verze Airsay Meet ještě nepodporuje rozšíření prohlížeče. Aktualizujte Airsay Meet.";
+const UNSUPPORTED_REGISTRATION_MESSAGE = "Airsay Meet pravděpodobně nepodporuje rozšíření prohlížeče – aktualizujte ho, nebo ověřte, že je zapnuté připojení MCP/OAuth.";
 
 // Czech status line for the pairing state shown in popup and options.
 export function describeStatus(status: PairingStatus, state?: Pick<PairingState, "webOrigin" | "email">): string {
   if (status === "paired") {
-    const host = state?.webOrigin ? new URL(state.webOrigin).host : "Vosiem";
+    const host = state?.webOrigin ? new URL(state.webOrigin).host : "Airsay Meet";
     return state?.email ? `Spárováno s ${host} jako ${state.email}` : `Spárováno s ${host}`;
   }
   if (status === "expired") return "Spárování vypršelo – přihlaste se znovu";
-  if (status === "disconnected") return "Odpojeno ve Vosiu";
+  if (status === "disconnected") return "Odpojeno v Airsay Meet";
   return "Rozšíření není spárované";
 }
 
 // Validates the address typed by the user and returns the HTTPS origin of the Vosio web.
 export function parseWebAddress(input: string): { ok: true; origin: string } | { ok: false; error: PairingError } {
   const trimmed = input.trim();
-  if (!trimmed) return { ok: false, error: new PairingError("invalid_address", "Zadejte adresu svého Vosia, například https://vosio.firma.cz.") };
+  if (!trimmed) return { ok: false, error: new PairingError("invalid_address", "Zadejte adresu svého Airsay Meet, například https://vosio.firma.cz.") };
   let url: URL;
   try {
     url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
   } catch {
-    return { ok: false, error: new PairingError("invalid_address", "Adresa Vosia není platná.") };
+    return { ok: false, error: new PairingError("invalid_address", "Adresa Airsay Meet není platná.") };
   }
-  if (url.protocol !== "https:") return { ok: false, error: new PairingError("insecure", "Vosio musí být dostupné přes HTTPS. Adresy začínající http:// nejsou podporovány.") };
+  if (url.protocol !== "https:") return { ok: false, error: new PairingError("insecure", "Airsay Meet musí být dostupný přes HTTPS. Adresy začínající http:// nejsou podporovány.") };
   if (url.username || url.password) return { ok: false, error: new PairingError("invalid_address", "Adresa nesmí obsahovat přihlašovací údaje.") };
   return { ok: true, origin: url.origin };
 }
@@ -83,18 +83,18 @@ export async function discover(webOrigin: string): Promise<Discovery> {
   } catch {
     throw new PairingError("unreachable", "Adresu se nepodařilo kontaktovat. Zkontrolujte ji a připojení k internetu.");
   }
-  if (!response.ok) throw new PairingError("not_vosio", "Na této adrese nebylo nalezeno připojení Vosia (OAuth je vypnuté nebo adresa není Vosio).");
+  if (!response.ok) throw new PairingError("not_vosio", "Na této adrese nebylo nalezeno připojení Airsay Meet (OAuth je vypnuté nebo adresa není Airsay Meet).");
   let body: unknown;
   try {
     body = await response.json();
   } catch {
-    throw new PairingError("not_vosio", "Odpověď serveru není platná. Zkontrolujte, že zadáváte adresu Vosia.");
+    throw new PairingError("not_vosio", "Odpověď serveru není platná. Zkontrolujte, že zadáváte adresu Airsay Meet.");
   }
   const authorization = httpsUrl(stringField(body, "authorization_endpoint"));
   const token = httpsUrl(stringField(body, "token_endpoint"));
   const registration = httpsUrl(stringField(body, "registration_endpoint"));
   if (!authorization || !token || !registration || !new URL(registration).pathname.endsWith(REGISTRATION_SUFFIX)) {
-    throw new PairingError("not_vosio", "Server nevrací platná OAuth metadata Vosia (nebo používá nezabezpečené adresy).");
+    throw new PairingError("not_vosio", "Server nevrací platná OAuth metadata Airsay Meet (nebo používá nezabezpečené adresy).");
   }
   const methods = isRecord(body) && Array.isArray(body.code_challenge_methods_supported) ? body.code_challenge_methods_supported : ["S256"];
   if (!methods.includes("S256")) throw new PairingError("not_vosio", "Server nepodporuje PKCE S256.");
@@ -156,7 +156,7 @@ async function registerClient(discovery: Discovery, redirectUri: string): Promis
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     });
   } catch {
-    throw new PairingError("unreachable", "Registrace rozšíření ve Vosiu se nezdařila (server je nedostupný).");
+    throw new PairingError("unreachable", "Registrace rozšíření v Airsay Meet se nezdařila (server je nedostupný).");
   }
   const body: unknown = await response.json().catch(() => null);
   const clientId = stringField(body, "client_id");
@@ -166,7 +166,7 @@ async function registerClient(discovery: Discovery, redirectUri: string): Promis
   }
   // An older Vosio server answers the unknown scope vosio:capture with plain invalid_request (its DCR normalizer), so we cannot tell it from other bad input.
   if (registrationError === "invalid_request") throw new PairingError("unsupported", UNSUPPORTED_REGISTRATION_MESSAGE);
-  if (!response.ok || !clientId) throw new PairingError("auth_error", "Vosio odmítlo registraci rozšíření. Zkontrolujte, že je připojení MCP/OAuth zapnuté.");
+  if (!response.ok || !clientId) throw new PairingError("auth_error", "Airsay Meet odmítl registraci rozšíření. Zkontrolujte, že je připojení MCP/OAuth zapnuté.");
   return clientId;
 }
 
@@ -187,22 +187,22 @@ async function postToken(endpoint: string, form: Record<string, string>): Promis
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     });
   } catch {
-    throw new PairingError("network", "Server Vosia je nedostupný.");
+    throw new PairingError("network", "Server Airsay Meet je nedostupný.");
   }
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     const code = stringField(body, "error");
-    if (code === "invalid_client") throw new PairingError("invalid_client", "Vosio nezná tohoto klienta.");
-    if (code === "invalid_grant") throw new PairingError("auth_error", "Vosio odmítlo přihlášení (neplatný nebo odvolaný kód).");
-    if (response.status >= 500 || response.status === 429) throw new PairingError("server", "Vosio dočasně neodpovídá.");
-    throw new PairingError("auth_error", "Vosio odmítlo přihlášení.");
+    if (code === "invalid_client") throw new PairingError("invalid_client", "Airsay Meet nezná tohoto klienta.");
+    if (code === "invalid_grant") throw new PairingError("auth_error", "Airsay Meet odmítl přihlášení (neplatný nebo odvolaný kód).");
+    if (response.status >= 500 || response.status === 429) throw new PairingError("server", "Airsay Meet dočasně neodpovídá.");
+    throw new PairingError("auth_error", "Airsay Meet odmítl přihlášení.");
   }
   const accessToken = stringField(body, "access_token");
   const refreshToken = stringField(body, "refresh_token");
   const expiresIn = numberField(body, "expires_in");
   const scope = stringField(body, "scope");
   if (!accessToken || !refreshToken || expiresIn === null || (scope !== null && scope !== CAPTURE_SCOPE)) {
-    throw new PairingError("auth_error", "Vosio vrátilo neplatnou odpověď s tokeny.");
+    throw new PairingError("auth_error", "Airsay Meet vrátil neplatnou odpověď s tokeny.");
   }
   return { accessToken, refreshToken, expiresIn };
 }
@@ -233,16 +233,16 @@ async function authorize(discovery: Discovery, clientId: string, redirectUri: st
     if (error instanceof PairingError) throw error;
     const message = error instanceof Error ? error.message : "";
     if (/did not approve|cancel|closed/i.test(message)) throw new PairingError("cancelled", "Přihlášení bylo zrušeno. Rozšíření zůstává nespárované.");
-    throw new PairingError("auth_error", "Přihlašovací stránku Vosia se nepodařilo otevřít.");
+    throw new PairingError("auth_error", "Přihlašovací stránku Airsay Meet se nepodařilo otevřít.");
   }
   if (!redirected) throw new PairingError("cancelled", "Přihlášení bylo zrušeno. Rozšíření zůstává nespárované.");
 
   const params = new URL(redirected).searchParams;
   const error = params.get("error");
-  if (error === "invalid_client") throw new PairingError("invalid_client", "Vosio nezná tohoto klienta.");
+  if (error === "invalid_client") throw new PairingError("invalid_client", "Airsay Meet nezná tohoto klienta.");
   if (error === "invalid_scope") throw new PairingError("unsupported", UNSUPPORTED_MESSAGE);
   if (error === "access_denied") throw new PairingError("cancelled", "Souhlas byl odmítnut. Rozšíření zůstává nespárované.");
-  if (error) throw new PairingError("auth_error", params.get("error_description") ?? "Vosio odmítlo přihlášení.");
+  if (error) throw new PairingError("auth_error", params.get("error_description") ?? "Airsay Meet odmítl přihlášení.");
   const code = params.get("code");
   if (!code || params.get("state") !== state) throw new PairingError("auth_error", "Odpověď přihlášení je neplatná.");
   return postToken(discovery.endpoints.token, {

@@ -15,7 +15,7 @@ export async function scheduleCaptureTimelineIntent(client: SupabaseClient, tran
   return data === true;
 }
 import { executePersistedAiProcessing } from "@/lib/ai/processing-service.server";
-import { resolveNewAiModelSelection, type AiProviderId } from "@/lib/model-options";
+import { isGeminiSamplingSupported, resolveNewAiModelSelection, type AiProviderId } from "@/lib/model-options";
 import {
   getUserSettingsFromMetadata,
   hasAutomaticTimelineConsent,
@@ -300,7 +300,7 @@ export async function persistTranscriptCompletionTransition(
     provider,
     provider_model: modelOption.providerModel,
     ...(modelOption.supportsTemperature ? { temperature: 0.3 } : {}),
-    ...(provider === "gemini" ? { sampling_temperature_supported: true } : {}),
+    ...(isGeminiSamplingSupported(modelOption) ? { sampling_temperature_supported: true } : {}),
     reasoning_effort: modelOption.reasoningEffort ?? null,
     thinking_level: modelOption.geminiThinkingLevel ?? null
   };

@@ -9,18 +9,18 @@ export function ExtensionDocumentationSection() {
         <p>Nahrávání online schůzek jedním kliknutím</p>
       </div>
       <p>
-        Rozšíření Vosio pro Chrome a Edge nahraje schůzku v Google Meet, Microsoft Teams nebo Zoomu na webu a uloží ji do Vosia.
-        Nemusíte mít Vosio otevřené ani vybírat kartu ke sdílení. Nahrává váš mikrofon i zvuk schůzky.
+        Rozšíření Airsay Meet pro Chrome a Edge nahraje schůzku v Google Meet, Microsoft Teams nebo Zoomu na webu a uloží ji do Airsay Meet.
+        Nemusíte mít Airsay Meet otevřené ani vybírat kartu ke sdílení. Nahrává váš mikrofon i zvuk schůzky.
       </p>
       <h3>Instalace</h3>
       <ul className="documentation-list">
-        <li>Z obchodu: najděte Vosio v Chrome Web Store nebo Edge Add-ons a zvolte Přidat.</li>
-        <li>Ze zdrojových souborů: v prohlížeči otevřete správu rozšíření, zapněte Režim pro vývojáře, zvolte Načíst nerozbalené a vyberte složku s rozšířením z repozitáře Vosia.</li>
+        <li>Z obchodu: najděte Airsay Meet v Chrome Web Store nebo Edge Add-ons a zvolte Přidat.</li>
+        <li>Ze zdrojových souborů: v prohlížeči otevřete správu rozšíření, zapněte Režim pro vývojáře, zvolte Načíst nerozbalené a vyberte složku s rozšířením z repozitáře Airsay Meet.</li>
       </ul>
-      <h3>Spárování se svým Vosiem</h3>
+      <h3>Spárování se svým Airsay Meet</h3>
       <ol className="documentation-steps">
-        <li>Otevřete rozšíření a zadejte adresu svého Vosia, tedy tu, kterou otevíráte v prohlížeči (například https://vosio.vase-firma.cz).</li>
-        <li>Zvolte Spárovat. Otevře se přihlašovací stránka vašeho Vosia. Heslo zadáváte jen tam, rozšíření ho nikdy nevidí.</li>
+        <li>Otevřete rozšíření a zadejte adresu svého Airsay Meet, tedy tu, kterou otevíráte v prohlížeči (například https://vosio.vase-firma.cz).</li>
+        <li>Zvolte Spárovat. Otevře se přihlašovací stránka vašeho Airsay Meet. Heslo zadáváte jen tam, rozšíření ho nikdy nevidí.</li>
         <li>Na stránce souhlasu potvrďte, že rozšíření smí nahrávat. Hotovo.</li>
       </ol>
       <p>
@@ -39,8 +39,8 @@ export function ExtensionDocumentationSection() {
         Kromě Meet, Teams a Zoomu na webu si v nastavení rozšíření přidáte další weby.
       </p>
       <p>
-        Na konci schůzky rozšíření nahrávání samo zastaví, uloží zvuk do Vosia a spustí přepis. Nahrávku můžete zastavit i ručně.
-        U dlouhých nahrávek Vosio dokončí přepis, i když ho nemáte otevřené, jen pokud má vaše instalace veřejnou HTTPS adresu.
+        Na konci schůzky rozšíření nahrávání samo zastaví, uloží zvuk do Airsay Meet a spustí přepis. Nahrávku můžete zastavit i ručně.
+        U dlouhých nahrávek Airsay Meet dokončí přepis, i když ho nemáte otevřené, jen pokud má vaše instalace veřejnou HTTPS adresu.
         Jinak se přepis dokončí, až otevřete detail nahrávky.
       </p>
       <h3>Informujte účastníky</h3>
@@ -50,8 +50,8 @@ export function ExtensionDocumentationSection() {
       </p>
       <h3>Odpojení</h3>
       <p>
-        Rozšíření odpojíte v jeho nastavení nebo ve Vosiu v <Link href="/settings#settings-connections">Nastavení v části Připojené aplikace a rozšíření</Link>.
-        Po odpojení ve Vosiu rozšíření okamžitě ztratí přístup. Nahrávky, které už ve Vosiu jsou, zůstanou.
+        Rozšíření odpojíte v jeho nastavení nebo v Airsay Meet v <Link href="/settings#settings-connections">Nastavení v části Připojené aplikace a rozšíření</Link>.
+        Po odpojení v Airsay Meet rozšíření okamžitě ztratí přístup. Nahrávky, které už v Airsay Meet jsou, zůstanou.
       </p>
     </section>
   );

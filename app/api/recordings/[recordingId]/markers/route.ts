@@ -9,6 +9,7 @@ import {
   recordingMarkerRouteParamsSchema
 } from "@/lib/recording-markers/validation";
 import { createClient } from "@/lib/supabase/server";
+import { assertInvitationOrigin } from "@/lib/recording-sharing/invitation-http.server";
 import { resolveRecordingCapabilities } from "@/lib/recording-sharing/resolve-capabilities";
 
 type RouteContext = {
@@ -36,8 +37,10 @@ function isExactMarkerRetry(existing: RecordingMarkerRow, markerInsert: MarkerIn
     && existing.note === markerInsert.note;
 }
 
-// POST validates one marker request before entering the authenticated persistence flow.
+// POST verifies the browser origin and validates one marker request before entering the authenticated persistence flow.
 export async function POST(request: NextRequest, context: RouteContext) {
+  try { assertInvitationOrigin(request); } catch { return NextResponse.json({ error: "Požadavek není povolený." }, { status: 403 }); }
+
   const params = recordingMarkerRouteParamsSchema.safeParse(await context.params);
 
   if (!params.success) {

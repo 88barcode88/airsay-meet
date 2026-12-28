@@ -96,7 +96,7 @@ test("stored settings save with pending, safe failure drafts and a no-JS EU warn
 
   await page.goto(fixturePath({ installation: "missing", region: "global", save: "error", surface: "settings" }));
   const failedDraft = {
-    defaultOpenaiModel: "gpt-6-astra",
+    defaultOpenaiModel: "gpt-6.3-astra",
     sonioxRealtimeLanguage: "de",
     sonioxRegion: "eu",
     supabaseStoragePlan: "paid"
@@ -139,7 +139,7 @@ test("stored settings save with pending, safe failure drafts and a no-JS EU warn
   );
   await page.reload();
   await expect(page.getByLabel("Region Soniox")).toHaveValue("global");
-  await expect(page.locator('select[name="defaultOpenaiModel"]')).toHaveValue("gpt-6.1-sol");
+  await expect(page.locator('select[name="defaultOpenaiModel"]')).toHaveValue("gpt-6.2-sol");
   await expect(page.locator('select[name="sonioxRealtimeLanguage"]')).toHaveValue("auto");
   await expect(page.locator('input[name="sonioxRealtimeModel"]')).toHaveValue("stt-rt-v6");
   await expect(page.locator('select[name="supabaseStoragePlan"]')).toHaveValue("free");

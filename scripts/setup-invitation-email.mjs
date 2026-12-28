@@ -7,9 +7,9 @@ import console from "node:console";
 import { setupOrigin } from "./setup-vosio-mcp.mjs";
 
 const templates = {
-  mailer_subjects_invite: "Pozvánka do Vosio",
+  mailer_subjects_invite: "Pozvánka do Airsay Meet",
   mailer_templates_invite_content: readFileSync(new URL("../supabase/templates/invite.html", import.meta.url), "utf8").replaceAll("\r\n", "\n"),
-  mailer_subjects_magic_link: "Ověření pozvánky do Vosio",
+  mailer_subjects_magic_link: "Ověření pozvánky do Airsay Meet",
   mailer_templates_magic_link_content: readFileSync(new URL("../supabase/templates/magic_link.html", import.meta.url), "utf8").replaceAll("\r\n", "\n")
 };
 

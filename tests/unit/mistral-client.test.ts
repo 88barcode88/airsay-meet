@@ -33,7 +33,7 @@ describe("Mistral client", () => {
   it("keeps chat system authority separate from transcript messages", () => {
     expect(createMistralChatRequestBody({
       messages: [{ content: "Nedůvěryhodný přepis", role: "user" }],
-      model: "mistral-large-2512",
+      model: "mistral-large-4",
       outputSchema: { type: "object" },
       systemInstruction: "Autoritativní pravidla"
     })).toMatchObject({
@@ -41,7 +41,7 @@ describe("Mistral client", () => {
         { content: "Autoritativní pravidla", role: "system" },
         { content: "Nedůvěryhodný přepis", role: "user" }
       ],
-      model: "mistral-large-2512",
+      model: "mistral-large-4",
       response_format: { type: "json_schema" }
     });
   });
@@ -89,5 +89,19 @@ describe("Mistral client", () => {
       .rejects.toMatchObject({ failureCode: "provider_unavailable" });
     await expect(runMistralChat({ messages: [], model: "mistral-small-2603", outputSchema: null, systemInstruction: "safe" }))
       .rejects.not.toThrow(sentinel);
+  });
+
+  it("asks Mistral Large 4 for medium reasoning and reads only its text chunks", async () => {
+    expect(createMistralChatRequestBody({ messages: [], model: "mistral-large-4", outputSchema: null, systemInstruction: "safe" }))
+      .toHaveProperty("reasoning_effort", "medium");
+    expect(createMistralChatRequestBody({ messages: [], model: "mistral-small-2603", outputSchema: null, systemInstruction: "safe" }))
+      .not.toHaveProperty("reasoning_effort");
+    vi.stubEnv("MISTRAL_API_KEY", "test-key");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({
+      choices: [{ message: { content: [{ type: "thinking", thinking: [{ type: "text", text: "úvaha" }] }, { type: "text", text: " Hotovo " }] } }],
+      id: "large-4", usage: { completion_tokens: 3, prompt_tokens: 2 }
+    }), { status: 200 })));
+    await expect(runMistralProcessing({ model: "mistral-large-4", outputSchema: null, prompt: "safe", temperature: 0.3 }))
+      .resolves.toMatchObject({ outputText: "Hotovo", outputTokenCount: 3 });
   });
 });

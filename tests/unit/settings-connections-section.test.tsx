@@ -13,7 +13,7 @@ vi.mock("@/lib/settings/connection-actions", () => ({
 
 const EXTENSION_ID = "abcdefghijklmnopabcdefghijklmnop";
 const extension: OwnConnection = {
-  clientName: "Vosio pro Chrome a Edge",
+  clientName: "Airsay Meet pro Chrome a Edge",
   createdAt: "2026-11-06T09:30:00.000Z",
   extensionId: EXTENSION_ID,
   id: "11111111-1111-4111-8111-111111111111",
@@ -90,7 +90,7 @@ describe("SettingsConnectionsSection", () => {
     await act(async () => button("Ano, odpojit").click());
     expect(revoke).toHaveBeenCalledWith(extension.id);
     expect(container.querySelectorAll("li.settings-connection-row")).toHaveLength(1);
-    expect(container.textContent).not.toContain("Vosio pro Chrome a Edge");
+    expect(container.textContent).not.toContain("Airsay Meet pro Chrome a Edge");
   });
 
   it("cancels the confirmation without calling revoke", async () => {

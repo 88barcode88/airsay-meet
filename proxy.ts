@@ -1,9 +1,25 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getPublicEnvironmentIssues } from "@/lib/env";
+import { createContentSecurityPolicy } from "@/lib/security/content-security-policy";
 import { isConfigurationBypassPath, isDevelopmentWorkspaceShellFixture } from "@/lib/proxy-paths";
 
-// proxy exposes safe setup diagnostics before loading Supabase and otherwise refreshes auth sessions.
+// proxy gives every page one fresh script nonce and the matching Content-Security-Policy.
 export async function proxy(request: NextRequest) {
+  const policy = createContentSecurityPolicy({
+    development: process.env.NODE_ENV === "development",
+    nonce: btoa(crypto.randomUUID()),
+    pathname: request.nextUrl.pathname,
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL
+  });
+  // Next.js reads the nonce for its own scripts from this request header.
+  request.headers.set("Content-Security-Policy", policy);
+  const response = await routeRequest(request);
+  response.headers.set("Content-Security-Policy", policy);
+  return response;
+}
+
+// routeRequest exposes safe setup diagnostics before loading Supabase and otherwise refreshes auth sessions.
+async function routeRequest(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // MCP APIs and exact metadata endpoints use their own bearer/config guards before cookie redirects.

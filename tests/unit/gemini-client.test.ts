@@ -31,7 +31,7 @@ describe("Gemini client generation config", () => {
         { content: "Transcript data", role: "user" },
         { content: "Prior answer", role: "assistant" }
       ],
-      model: "gemini-3.6-flash",
+      model: "gemini-3.8-flash",
       outputSchema: { type: "object" },
       systemInstruction: "Authoritative rules"
     });
@@ -56,7 +56,7 @@ describe("Gemini client generation config", () => {
     });
     const body = createGeminiChatRequestBody({
       messages: context.messages,
-      model: "gemini-3.6-flash",
+      model: "gemini-3.8-flash",
       outputSchema: { type: "object" },
       systemInstruction: context.systemInstruction
     });
@@ -83,7 +83,7 @@ describe("Gemini client generation config", () => {
     });
     const body = createGeminiChatRequestBody({
       messages: context.messages,
-      model: "gemini-3.6-flash",
+      model: "gemini-3.8-flash",
       outputSchema: { type: "object" },
       systemInstruction: context.systemInstruction
     });
@@ -93,9 +93,9 @@ describe("Gemini client generation config", () => {
     expectGeminiContentOrder(body, context.messages.map((message) => message.content));
   });
 
-  it("uses Gemini 3.6 thinking with supported temperature", () => {
+  it("uses Gemini 3.8 thinking with supported temperature", () => {
     expect(createGeminiGenerationConfig({
-      model: "gemini-3.6-flash",
+      model: "gemini-3.8-flash",
       outputSchema: { type: "object" },
       prompt: "Shrň hovor.",
       temperature: 0.2
@@ -115,14 +115,14 @@ describe("Gemini client generation config", () => {
 
   it("honors the persisted thinking snapshot instead of current model metadata", () => {
     expect(createGeminiGenerationConfig({
-      model: "gemini-3.6-flash",
+      model: "gemini-3.8-flash",
       outputSchema: null,
       prompt: "Shrň hovor.",
       temperature: 0.2,
       thinkingLevel: "high"
     })).toHaveProperty("thinkingConfig.thinkingLevel", "high");
     expect(createGeminiGenerationConfig({
-      model: "gemini-3.6-flash",
+      model: "gemini-3.8-flash",
       outputSchema: null,
       prompt: "Shrň hovor.",
       temperature: 0.2,
@@ -135,22 +135,22 @@ describe("Gemini client generation config", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({
       error: { code: 429, message: sentinel, status: "RESOURCE_EXHAUSTED" }
     }), { status: 429 })));
-    await expect(runGeminiProcessing({ model: "gemini-3.6-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
+    await expect(runGeminiProcessing({ model: "gemini-3.8-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
       .rejects.toMatchObject({ failureCode: "rate_limited" });
-    await expect(runGeminiProcessing({ model: "gemini-3.6-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
+    await expect(runGeminiProcessing({ model: "gemini-3.8-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
       .rejects.not.toThrow(sentinel);
-    await expect(runGeminiChat({ messages: [], model: "gemini-3.6-flash", outputSchema: null, systemInstruction: "safe" }))
+    await expect(runGeminiChat({ messages: [], model: "gemini-3.8-flash", outputSchema: null, systemInstruction: "safe" }))
       .rejects.toThrow("Gemini chat request failed.");
   });
 
   it("wraps transport failures without exposing their text", async () => {
     const sentinel = "SECRET-SENTINEL-gemini-transport";
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError(sentinel)));
-    await expect(runGeminiProcessing({ model: "gemini-3.6-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
+    await expect(runGeminiProcessing({ model: "gemini-3.8-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
       .rejects.toMatchObject({ failureCode: "provider_unavailable" });
-    await expect(runGeminiProcessing({ model: "gemini-3.6-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
+    await expect(runGeminiProcessing({ model: "gemini-3.8-flash", outputSchema: null, prompt: "safe", temperature: 0.2 }))
       .rejects.not.toThrow(sentinel);
-    await expect(runGeminiChat({ messages: [], model: "gemini-3.6-flash", outputSchema: null, systemInstruction: "safe" }))
+    await expect(runGeminiChat({ messages: [], model: "gemini-3.8-flash", outputSchema: null, systemInstruction: "safe" }))
       .rejects.toThrow("Gemini chat request failed.");
   });
 });

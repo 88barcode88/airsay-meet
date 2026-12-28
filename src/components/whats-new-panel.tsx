@@ -42,7 +42,7 @@ export function WhatsNewPanel({ userEmail }: { userEmail: string }) {
     <section className="whats-new-panel" data-utility-surface="whats-new" aria-label="Novinky">
       <header className="whats-new-header">
         <h1>Novinky</h1>
-        <p>Co se ve Vosiu změnilo a kde to uvidíte.</p>
+        <p>Co se v Airsay Meet změnilo a kde to uvidíte.</p>
       </header>
       <div className="whats-new-filters ui-segmented" role="group" aria-label="Druh změny">
         {FILTERS.map((item) => (

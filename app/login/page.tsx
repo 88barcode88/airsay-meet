@@ -28,13 +28,13 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="auth-shell" data-utility-surface="login">
       <div className="auth-layout">
-        <section className="auth-intro" aria-label="Vosio pracovní prostor">
+        <section className="auth-intro" aria-label="Airsay Meet pracovní prostor">
           <div className="auth-brand">
             <div className="auth-mark" aria-hidden="true">
               <LogoMark size={46} />
             </div>
             <div>
-              <strong>Vosio</strong>
+              <strong>Airsay Meet</strong>
               <span>Pracovní audio prostor</span>
             </div>
           </div>
@@ -52,11 +52,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </ul>
         </section>
 
-        <section className="auth-card" aria-label="Přihlášení do Vosio">
+        <section className="auth-card" aria-label="Přihlášení do Airsay Meet">
           <div className="auth-heading">
             <ShieldCheck size={20} />
             <h1>Přihlášení</h1>
-            <p>Použijte svůj účet Vosio.</p>
+            <p>Použijte svůj účet Airsay Meet.</p>
           </div>
 
           {params.error ? <p className="auth-error">{params.error}</p> : null}

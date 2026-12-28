@@ -63,7 +63,7 @@ function sessionStatusText(session: StoredSession, paired: boolean): string {
   if (session.status === "uploading") return "Odesílá se…";
   if (session.status === "waiting-pair") return "Čeká na spárování";
   if (session.status === "failed") return `Odeslání selhalo: ${session.lastError ?? "neznámá chyba"}`;
-  if (session.status === "remote-deleted") return session.lastError ?? "Nahrávka byla ve Vosiu smazána.";
+  if (session.status === "remote-deleted") return session.lastError ?? "Nahrávka byla v Airsay Meet smazána.";
   return paired ? "Čeká na odeslání" : "Čeká na spárování";
 }
 
@@ -93,9 +93,9 @@ function historyList(state: PopupState): HTMLElement | null {
   if (state.history.length === 0) return null;
   const items = state.history.map((entry) =>
     h("li", {},
-      h("div", { class: "ok", text: "Uloženo ve Vosiu" }),
+      h("div", { class: "ok", text: "Uloženo v Airsay Meet" }),
       h("div", { text: entry.title }),
-      entry.transcription === "not_started" && h("div", { class: "muted small", text: "Audio je uloženo, přepis se spustí později (nebo ho spusťte ve Vosiu)." }),
+      entry.transcription === "not_started" && h("div", { class: "muted small", text: "Audio je uloženo, přepis se spustí později (nebo ho spusťte v Airsay Meet)." }),
       entry.detailUrl && h("a", { href: entry.detailUrl, text: "Otevřít nahrávku", class: "small", target: "_blank" })
     )
   );
@@ -131,7 +131,7 @@ function startCard(state: PopupState): HTMLElement {
   return h("section", { class: "panel stack" },
     h("h2", { text: heading }),
     tab && h("div", { class: "muted", text: tab.isMeeting ? `Rozpoznáno: ${tab.platformLabel}` : "Zachytí se zvuk aktuální karty a váš mikrofon." }),
-    !state.noticeAccepted && h("p", { class: "warn", text: "Nahráváte osobní komunikaci. Zvuk schůzky a váš mikrofon se uloží do vašeho Vosia k přepisu. Informujte účastníky, že schůzku nahráváte." }),
+    !state.noticeAccepted && h("p", { class: "warn", text: "Nahráváte osobní komunikaci. Zvuk schůzky a váš mikrofon se uloží do vašeho Airsay Meet k přepisu. Informujte účastníky, že schůzku nahráváte." }),
     h("div", { class: "row" },
       button(state.noticeAccepted ? "Nahrát" : "Rozumím, nahrát", () => startRecording(state, false), { class: "primary", disabled: currentTab === null })
     )
@@ -144,12 +144,12 @@ async function render(): Promise<void> {
   const paired = state.pairing.status === "paired";
   const candidates: Array<Node | null | false> = [
     h("div", { class: "row between" },
-      h("h1", { text: "Vosio" }),
+      h("h1", { text: "Airsay Meet" }),
       button("Nastavení", () => { void chrome.runtime.openOptionsPage(); })
     ),
     h("p", { class: paired ? "muted" : "warn", text: describeStatus(state.pairing.status, state.pairing) }),
     errorMessage ? h("p", { class: "error", text: errorMessage }) : null,
-    !paired && h("section", { class: "panel" }, h("p", { text: "Pro nahrávání se nejdřív spárujte se svým Vosiem." }), button("Spárovat v nastavení", () => { void chrome.runtime.openOptionsPage(); }, { class: "primary" })),
+    !paired && h("section", { class: "panel" }, h("p", { text: "Pro nahrávání se nejdřív spárujte se svým Airsay Meet." }), button("Spárovat v nastavení", () => { void chrome.runtime.openOptionsPage(); }, { class: "primary" })),
     paired && state.recording ? recordingCard(state) : null,
     paired && !state.recording ? startCard(state) : null,
     pendingList(state),

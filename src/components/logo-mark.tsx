@@ -9,7 +9,7 @@ type LogoMarkProps = {
 export function LogoMark({ className, size }: LogoMarkProps) {
   return (
     <Image
-      alt="Vosio"
+      alt="Airsay Meet"
       className={className}
       height={size}
       priority

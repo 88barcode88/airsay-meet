@@ -131,7 +131,7 @@ function postActionItems(overrides: { metadata?: Record<string, unknown>; model?
     new NextRequest(`https://vosio.test/api/transcripts/${transcriptId}/process`, {
       body: JSON.stringify({
         metadata: { source: "manual-button", workspace: "sales" },
-        model: "gpt-6.1-sol",
+        model: "gpt-6.2-sol",
         processingType: "action_items",
         requestId: "00000000-0000-4000-8000-000000000815",
         temperature: 0.7,
@@ -210,7 +210,7 @@ describe("explicit manual retry lineage", () => {
     expect(routeMocks.afterCallbacks).toHaveLength(0);
   });
 
-  it.each([{ model: "gpt-6.1-sol" }, { reasoningEffort: "medium" }, { temperature: 0.3 }, { metadata: {} }])(
+  it.each([{ model: "gpt-6.2-sol" }, { reasoningEffort: "medium" }, { temperature: 0.3 }, { metadata: {} }])(
     "rejects conflicting retry overrides %j", async (overrides) => {
       const fixture = createRetryFixture();
       expect((await postRetry(overrides)).status).toBe(409);
@@ -274,8 +274,8 @@ describe("explicit manual retry lineage", () => {
   });
 
   it("does not replay an accepted retry as a fresh picker request", async () => {
-    const fixture = createRetryFixture({ model: "gpt-6.1-sol", provider_config: {
-      provider: "openai", provider_model: "gpt-6.1-sol", reasoning_effort: "medium", temperature: 0.3,
+    const fixture = createRetryFixture({ model: "gpt-6.2-sol", provider_config: {
+      provider: "openai", provider_model: "gpt-6.2-sol", reasoning_effort: "medium", temperature: 0.3,
       metadata: { source: "manual-button", workspace: "sales" }, response_format: "json_schema" } });
     fixture.jobQuery.maybeSingle.mockReset().mockResolvedValue({ data: {
       ...fixture.source, retry_source_job_id: fixture.source.id }, error: null });
@@ -303,8 +303,8 @@ describe("explicit manual retry lineage", () => {
 
 describe("process route prompt resolution", () => {
   it.each([
-    ["gpt-6-astra", "low"], ["gpt-6.1-sol", "medium"],
-    ["gpt-6.1-sol", "xhigh"], ["gpt-6.1-sol", "max"]
+    ["gpt-6.3-astra", "low"], ["gpt-6.2-sol", "medium"],
+    ["gpt-6.2-sol", "xhigh"], ["gpt-6.2-sol", "max"]
   ])("snapshots selected %s effort %s before scheduling", async (model, reasoningEffort) => {
     const fixture = createRouteFixture({ system_prompt_id: systemPromptId, override_id: null,
       name: "Action items", processing_type: "action_items", prompt_text: "{{raw_text}}",
@@ -315,7 +315,7 @@ describe("process route prompt resolution", () => {
   });
 
   it.each([
-    { model: "gpt-6-astra", reasoningEffort: "ultra" },
+    { model: "gpt-6.3-astra", reasoningEffort: "ultra" },
     { model: "gemini-3.8-flash", reasoningEffort: "max" },
     { model: "mistral-small-2603", reasoningEffort: "low" },
     { model: "gpt-5.6-terra" }
@@ -361,7 +361,7 @@ describe("process route prompt resolution", () => {
       prompt_snapshot_exact: true,
       provider_config: expect.objectContaining({
         metadata: { source: "manual-button", workspace: "sales" },
-        provider_model: "gpt-6.1-sol",
+        provider_model: "gpt-6.2-sol",
         temperature: 0.3
       })
     }));
@@ -378,10 +378,10 @@ describe("process route prompt resolution", () => {
 
   it.each([
     ["gemini-3.8-flash", "gemini", "gemini-3.8-flash"],
-    ["gpt-6.1-sol", "openai", "gpt-6.1-sol"],
-    ["gpt-6-astra", "openai", "gpt-6-astra"],
+    ["gpt-6.2-sol", "openai", "gpt-6.2-sol"],
+    ["gpt-6.3-astra", "openai", "gpt-6.3-astra"],
     ["mistral-small-2603", "mistral", "mistral-small-2603"],
-    ["mistral-large-2512", "mistral", "mistral-large-2512"]
+    ["mistral-large-4", "mistral", "mistral-large-4"]
   ])("snapshots profile %s with exact %s API model", async (model, provider, providerModel) => {
     const fixture = createRouteFixture({
       system_prompt_id: systemPromptId,

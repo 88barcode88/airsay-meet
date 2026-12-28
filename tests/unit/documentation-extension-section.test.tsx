@@ -36,7 +36,7 @@ describe("browser extension documentation", () => {
   });
 
   it("is announced in Novinky with a link to the documentation section", () => {
-    const items = whatsNewReleases[0].items;
+    const items = whatsNewReleases.find((release) => release.id === "2026-11-06")!.items;
     expect(items.some((item) => item.href === "/documentation#rozsireni-prohlizece")).toBe(true);
     expect(whatsNewReleases[0].date).toMatch(/^\d{2}\.\d{2}\.\d{4}$/u);
   });

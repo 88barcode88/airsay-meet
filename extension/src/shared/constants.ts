@@ -1,7 +1,7 @@
 // Shared constants for the Vosio browser extension (OAuth, recording, upload tuning).
 
 export const CAPTURE_SCOPE = "vosio:capture";
-export const CLIENT_NAME = "Vosio rozšíření prohlížeče";
+export const CLIENT_NAME = "Rozšíření Airsay Meet";
 export const REDIRECT_PATH = "oauth";
 export const DISCOVERY_PATH = "/.well-known/oauth-authorization-server";
 export const REGISTRATION_SUFFIX = "/oauth/register";

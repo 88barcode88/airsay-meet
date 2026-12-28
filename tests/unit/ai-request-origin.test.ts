@@ -26,7 +26,7 @@ const context = { params: Promise.resolve({ transcriptId: id }) };
 const origin = "https://app.vosio.test";
 const routes = [
   { name: "process", handler: processTranscript, body: { processingType: "summary", requestId: id } },
-  { name: "chat", handler: chat, body: { clientTurnId: id, model: "gpt-6.1-sol", question: "Summary?" } },
+  { name: "chat", handler: chat, body: { clientTurnId: id, model: "gpt-6.2-sol", question: "Summary?" } },
   { name: "realtime-key", handler: realtimeKey, body: { recordingId: id } },
   { name: "automatic-timeline", handler: automaticTimeline, body: {} },
   { name: "reconcile", handler: reconcile, body: { action: "reconcile", jobId: id } },

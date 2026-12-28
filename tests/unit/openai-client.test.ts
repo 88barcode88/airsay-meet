@@ -27,13 +27,13 @@ describe("OpenAI client request body", () => {
   it("uses the snapshotted profile reasoning with a shared exact API model id", () => {
     const body = createOpenAIChatRequestBody({
       messages: [],
-      model: "gpt-6-astra",
+      model: "gpt-6.3-astra",
       outputSchema: null,
       reasoningEffort: "low",
       systemInstruction: "safe"
     });
 
-    expect(body.model).toBe("gpt-6-astra");
+    expect(body.model).toBe("gpt-6.3-astra");
     expect(body).toHaveProperty("reasoning.effort", "low");
     expect(body).not.toHaveProperty("temperature");
   });
@@ -71,11 +71,11 @@ describe("OpenAI client request body", () => {
   it("sends the exact Astra API id with snapshotted low reasoning and no temperature", () => {
     const body = createOpenAIRequestBody({
       ...baseInput,
-      model: "gpt-6-astra",
+      model: "gpt-6.3-astra",
       reasoningEffort: "low"
     });
 
-    expect(body.model).toBe("gpt-6-astra");
+    expect(body.model).toBe("gpt-6.3-astra");
     expect(body).toHaveProperty("reasoning.effort", "low");
     expect(body).not.toHaveProperty("temperature");
   });

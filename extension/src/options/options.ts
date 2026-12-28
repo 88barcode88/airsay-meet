@@ -49,7 +49,7 @@ async function pairingSection(): Promise<HTMLElement> {
         if (step.kind === "error") message = { text: step.message, kind: "error" };
         else if (step.kind === "needs-server-access") {
           serverStep = { discovery: step.discovery, origins: step.origins };
-          message = { text: "Další krok: povolte rozšíření přístup k serveru vašeho Vosia.", kind: "muted" };
+          message = { text: "Další krok: povolte rozšíření přístup k serveru vašeho Airsay Meet.", kind: "muted" };
         } else {
           message = { text: `Spárováno jako ${step.state.email ?? "váš účet"}.`, kind: "ok" };
           notifyWorker("pairing-changed");
@@ -82,18 +82,18 @@ async function pairingSection(): Promise<HTMLElement> {
       void (async () => {
         const pending = (await getStore().listSessions()).filter((session) => session.endedAt !== null).length;
         const warning = pending > 0 ? `Čekající nahrávky (${pending}) zůstanou v počítači a odešlou se po novém spárování nebo je můžete stáhnout. ` : "";
-        if (!window.confirm(`${warning}Odpojit rozšíření od Vosia?`)) return;
+        if (!window.confirm(`${warning}Odpojit rozšíření od Airsay Meet?`)) return;
         const result = await disconnect();
         notifyWorker("pairing-changed");
-        await say(result.revoked ? "Rozšíření bylo odpojeno a přístup ve Vosiu odvolán." : "Rozšíření bylo odpojeno lokálně. Přístup ve Vosiu odvolejte v Nastavení → Připojené aplikace.", "ok");
+        await say(result.revoked ? "Rozšíření bylo odpojeno a přístup v Airsay Meet odvolán." : "Rozšíření bylo odpojeno lokálně. Přístup v Airsay Meet odvolejte v Nastavení → Připojené aplikace.", "ok");
       })();
     }
   });
   return h("section", { class: "panel stack" },
-    h("h2", { text: "Spárování s Vosiem" }),
+    h("h2", { text: "Spárování s Airsay Meet" }),
     h("p", { class: paired ? "ok" : pairing.status === "unpaired" ? "muted" : "warn", text: describeStatus(pairing.status, pairing) }),
-    h("label", { class: "muted", text: "Adresa vašeho Vosia" }, h("br"), input),
-    h("p", { class: "muted small", text: "Přihlášení proběhne na stránce vašeho Vosia. Rozšíření nikdy nevidí vaše heslo a dostane jen oprávnění nahrávat nové nahrávky." }),
+    h("label", { class: "muted", text: "Adresa vašeho Airsay Meet" }, h("br"), input),
+    h("p", { class: "muted small", text: "Přihlášení proběhne na stránce vašeho Airsay Meet. Rozšíření nikdy nevidí vaše heslo a dostane jen oprávnění nahrávat nové nahrávky." }),
     h("div", { class: "row" }, paired ? null : pairButton, serverButton, disconnectButton),
     message && h("p", { class: message.kind, text: message.text })
   );
@@ -171,7 +171,7 @@ async function extrasSection(): Promise<HTMLElement> {
 
 // Renders the whole options page.
 async function render(): Promise<void> {
-  mount(app, h("h1", { text: "Vosio – nastavení rozšíření" }), await pairingSection(), await modeSection(), await sitesSection(), await extrasSection());
+  mount(app, h("h1", { text: "Airsay Meet – nastavení rozšíření" }), await pairingSection(), await modeSection(), await sitesSection(), await extrasSection());
 }
 
 chrome.storage.onChanged.addListener((_changes, area) => {

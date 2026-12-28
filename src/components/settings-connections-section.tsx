@@ -58,7 +58,7 @@ export function SettingsConnectionsSection({ listConnections = listOwnConnection
     <section className="settings-section" aria-labelledby="settings-connections">
       <div className="settings-section-heading">
         <h2 id="settings-connections">Připojené aplikace a rozšíření</h2>
-        <p>Rozšíření prohlížeče a AI asistenti, kteří mají přístup k vašemu Vosiu. Po odpojení ztratí přístup okamžitě.</p>
+        <p>Rozšíření prohlížeče a AI asistenti, kteří mají přístup k vašemu Airsay Meet. Po odpojení ztratí přístup okamžitě.</p>
       </div>
       {revokeFailed ? (
         <div className="settings-alert settings-alert-error" role="alert">

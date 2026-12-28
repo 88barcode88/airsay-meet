@@ -220,7 +220,7 @@ export function TeamManager({ initialWorkspace, request = fetch }: { initialWork
         </form>
       </CompactPopover> : null}
     </header>
-    {workspace ? <div className={styles.scope}><strong>{workspace.role === "installation_admin" ? "Správce celé instalace Vosio" : "Zakladatel projektu"}</strong><p>{workspace.role === "installation_admin" ? "Spravujete svůj tým a jeho přístupy. Tato role sama nezpřístupňuje obsah cizích nahrávek." : "Vidíte pouze lidi, pozvánky a rozsahy svých projektů."}</p></div> : null}
+    {workspace ? <div className={styles.scope}><strong>{workspace.role === "installation_admin" ? "Správce celé instalace Airsay Meet" : "Zakladatel projektu"}</strong><p>{workspace.role === "installation_admin" ? "Spravujete svůj tým a jeho přístupy. Tato role sama nezpřístupňuje obsah cizích nahrávek." : "Vidíte pouze lidi, pozvánky a rozsahy svých projektů."}</p></div> : null}
     {denied ? <p role="alert">Ke správě týmu nemáte aktuální oprávnění. Vraťte se na Nahrávky.</p> : null}
     {error ? <div className={styles.feedback} role="alert"><p>{error}</p><button disabled={busy || refreshing} onClick={() => void refresh()} type="button">Obnovit přehled</button></div> : null}
     {batchUncertain ? <div className={styles.recovery}><p>Výsledek hromadného uložení není potvrzený. Nové změny jsou do ověření uzamčené.</p><button type="button" disabled={busy || denied} onClick={() => void grant()}>Ověřit stejný požadavek</button></div> : null}

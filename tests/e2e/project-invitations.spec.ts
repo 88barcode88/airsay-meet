@@ -59,7 +59,7 @@ test.describe("invitation acceptance UI with mocked API", () => {
     for (const width of [320, 375, 412]) {
       await page.setViewportSize({ width, height: 568 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-      for (const field of await page.getByRole("region", { name: "Přijetí pozvánky do Vosio" }).locator("input, button, summary, a[data-touch-target]").all()) {
+      for (const field of await page.getByRole("region", { name: "Přijetí pozvánky do Airsay Meet" }).locator("input, button, summary, a[data-touch-target]").all()) {
         await field.scrollIntoViewIfNeeded();
         const bounds = await field.boundingBox();
         expect(bounds).not.toBeNull();

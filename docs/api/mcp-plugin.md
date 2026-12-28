@@ -63,9 +63,10 @@ authentication: `authenticateBridgeRequest` returns any valid grant (with `redir
 `authenticateMcpRequest` additionally requires `vosio:read`. The Edge dispatcher, the
 protocol handler and the audio reader each reject a capture token with 403
 `insufficient_scope`; capture endpoints (separate change task) require exactly `{capture}`.
-Errors of `/authorize` for a capture request (mixed set, non-extension redirect, storage
-failure) are returned as a 303 redirect with `error` and `state` to the already verified,
-registered redirect URI; unknown client or unregistered redirect stays a JSON 400. The consent
+Errors of `/authorize` for a capture request (mixed set, storage failure) are returned as a
+303 redirect with `error` and `state` only to a verified, registered extension redirect URI.
+A non-extension redirect, unknown client or unregistered redirect stays a JSON 400, because
+client registration is public and must not turn Vosio into an open redirect. The consent
 page `/mcp/consent` has a third mode for `{capture}`: Czech text about the narrow permission,
 the extension ID derived from the verified redirect, no read/write choice; the form posts
 `access=capture`, and `approve` refuses any mismatch between pending set and `access`.

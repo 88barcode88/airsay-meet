@@ -179,7 +179,7 @@ describe("settings workspace layout", () => {
         .dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true })));
       await act(async () => form.requestSubmit());
       const openAiSaved = parseSettingsForm(saveAction.mock.calls[0][1]);
-      expect(openAiSaved.defaultOpenaiModel).toBe("gpt-6.1-sol");
+      expect(openAiSaved.defaultOpenaiModel).toBe("gpt-6.2-sol");
       expect(openAiSaved.defaultReasoningEffort).toBe("max");
       const model = container.querySelector<HTMLSelectElement>('select[name="defaultOpenaiModel"]')!;
       await act(async () => {
@@ -192,7 +192,7 @@ describe("settings workspace layout", () => {
       expect(geminiSaved.defaultOpenaiModel).toBe("gemini-3.8-flash");
       expect(geminiSaved.defaultReasoningEffort).toBe("max");
       await act(async () => {
-        model.value = "gpt-6-astra";
+        model.value = "gpt-6.3-astra";
         model.dispatchEvent(new Event("change", { bubbles: true }));
       });
       expect(container.querySelector('input[type="range"]')?.getAttribute("aria-valuetext")).toBe("Maximum (max)");
@@ -414,7 +414,7 @@ describe("settings workspace layout", () => {
     try {
       await act(async () => root.render(renderPanel()));
       const draft = {
-        defaultOpenaiModel: "gpt-6-astra",
+        defaultOpenaiModel: "gpt-6.3-astra",
         sonioxRealtimeLanguage: "de",
         sonioxRegion: "eu",
         liveAudioQuality: "high",
@@ -474,7 +474,7 @@ describe("settings workspace layout", () => {
 
       const serverSettings: UserSettings = {
         ...defaultUserSettings,
-        defaultOpenaiModel: "gpt-6.1-sol",
+        defaultOpenaiModel: "gpt-6.2-sol",
         sonioxRealtimeLanguage: "cs",
         sonioxRegion: "global",
         liveAudioQuality: "economy",
@@ -482,7 +482,7 @@ describe("settings workspace layout", () => {
       };
       await act(async () => root.render(renderPanel(serverSettings, "saved")));
       expect(container.querySelector<HTMLSelectElement>('select[name="defaultOpenaiModel"]')?.value)
-        .toBe("gpt-6.1-sol");
+        .toBe("gpt-6.2-sol");
       expect(container.querySelector<HTMLSelectElement>('select[name="sonioxRealtimeLanguage"]')?.value)
         .toBe("cs");
       expect(container.querySelector<HTMLSelectElement>('select[name="sonioxRegion"]')?.value)

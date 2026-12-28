@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { aiReasoningEfforts, resolveAiModelExecution, resolveNewAiModelSelection } from "@/lib/model-options";
+import { aiModelIds, aiReasoningEfforts, normalizeAiModelId, resolveAiModelExecution, resolveKnownAiModelSelection, resolveNewAiModelSelection } from "@/lib/model-options";
 import { createOpenAIChatRequestBody, createOpenAIRequestBody } from "@/lib/ai/openai";
 import { createGeminiChatRequestBody, createGeminiGenerationConfig } from "@/lib/ai/gemini";
 import { createMistralChatRequestBody } from "@/lib/ai/mistral";
@@ -10,7 +10,7 @@ import { parseSettingsForm } from "@/lib/settings/form";
 
 describe("future AI model contract", () => {
   it.each(aiReasoningEfforts)("dispatches exact Sol/Astra effort %s without temperature", (reasoningEffort) => {
-    for (const model of ["gpt-6.1-sol", "gpt-6-astra"]) {
+    for (const model of ["gpt-6.2-sol", "gpt-6.3-astra"]) {
       expect(resolveNewAiModelSelection(model, reasoningEffort)?.reasoningEffort).toBe(reasoningEffort);
       for (const body of [
         createOpenAIRequestBody({ model, reasoningEffort, outputSchema: null, prompt: "safe", temperature: 0.3 }),
@@ -24,7 +24,7 @@ describe("future AI model contract", () => {
 
   it("maps only future preferences and preserves exact legacy execution", () => {
     expect(getUserSettingsFromMetadata({ vosio_settings: { defaultOpenaiModel: "gpt-6-astra-low" } }))
-      .toMatchObject({ defaultOpenaiModel: "gpt-6-astra", defaultReasoningEffort: "low", aiTemperature: 0.3 });
+      .toMatchObject({ defaultOpenaiModel: "gpt-6.3-astra", defaultReasoningEffort: "low", aiTemperature: 0.3 });
     expect(resolveNewAiModelSelection("gpt-6-astra-low")).toBeNull();
     expect(resolveAiModelExecution({ model: "gpt-6-astra-low", provider: "openai", providerConfig: { reasoning_effort: "low" } }))
       .toMatchObject({ profileId: "gpt-6-astra-low", providerModel: "gpt-6-astra" });
@@ -56,6 +56,34 @@ describe("future AI model contract", () => {
       transcript: { id: "t", rawText: "safe", segments: [], speakers: [], userId: "u" }
     }, { runProvider, persistCompleted: async () => ({}) });
     expect(runProvider).toHaveBeenCalledWith(expect.objectContaining({ temperature }));
+  });
+
+  it("keeps retired models runnable for accepted work but not selectable", () => {
+    for (const [model, provider] of [["gpt-6.1-sol", "openai"], ["gpt-6-astra", "openai"], ["gemini-3.6-flash", "gemini"], ["mistral-large-2512", "mistral"]] as const) {
+      expect(resolveNewAiModelSelection(model)).toBeNull();
+      expect(resolveKnownAiModelSelection(model)).not.toBeNull();
+      expect(resolveAiModelExecution({ model, provider, providerConfig: {} })?.providerModel).toBe(model);
+    }
+    expect(resolveKnownAiModelSelection("gpt-6.1-sol", "max")?.reasoningEffort).toBe("max");
+  });
+
+  it("omits sampling parameters for every Gemini 4 model", () => {
+    for (const model of ["gemini-4-hydrogen", "gemini-4-neon", "gemini-4-carbon"]) {
+      const { generationConfig } = createGeminiChatRequestBody({ model, outputSchema: null, messages: [], systemInstruction: "safe" });
+      expect(generationConfig).not.toHaveProperty("temperature");
+      expect(generationConfig).toHaveProperty("thinkingConfig.thinkingLevel", "medium");
+    }
+  });
+
+  it("keeps the database completion allowlist and aliases equal to the app catalogue", () => {
+    const sql = readFileSync("supabase/migrations/20261228100000_december_ai_models.sql", "utf8");
+    const allowlist = sql.match(/if v_model not in \(([^)]+)\)/u)?.[1] ?? "";
+    expect([...allowlist.matchAll(/'([^']+)'/gu)].map((match) => match[1]).sort()).toEqual([...aiModelIds].sort());
+    for (const [, sources, target] of sql.matchAll(/when v_original_model (?:in \(|=)([^)]+?)\)? then '([^']+)'/gu)) {
+      for (const [, source] of sources.matchAll(/'([^']+)'/gu)) expect(normalizeAiModelId(source)).toBe(target);
+    }
+    expect(sql).toContain("v_model not like 'gemini-4-%'");
+    expect(sql).not.toMatch(/alter table|drop |delete from|update\s+public\./iu);
   });
 
   it("adds future completion and chat snapshots without rewriting accepted data", () => {

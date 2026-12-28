@@ -395,7 +395,7 @@ describe("vosio:capture scope set", () => {
 
   it("registers a capture client only with verified extension redirects", async () => {
     const { config } = setup(); const register = (body: Record<string, unknown>) => handleMcpOAuth(new Request(`${config.origin}/api/mcp/oauth/register`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), "register");
-    expect((await register({ client_name: "Vosio rozšíření", redirect_uris: [extensionRedirect], scope: "vosio:capture" })).status).toBe(201);
+    expect((await register({ client_name: "Airsay Meet rozšíření", redirect_uris: [extensionRedirect], scope: "vosio:capture" })).status).toBe(201);
     for (const body of [{ redirect_uris: ["https://host.example/callback"], scope: "vosio:capture" }, { redirect_uris: [extensionRedirect, "https://host.example/callback"], scope: "vosio:capture" }, { redirect_uris: [extensionRedirect], scope: "vosio:capture vosio:read" }]) expect((await register(body)).status).toBe(400);
     expect(mocks.register).toHaveBeenCalledOnce();
   });
@@ -407,9 +407,16 @@ describe("vosio:capture scope set", () => {
     expect(mocks.custody).toHaveBeenCalledWith("pending_create", expect.objectContaining({ scopes: ["vosio:capture"], redirectUri: extensionRedirect, state: "ext-state" }));
   });
 
+  it("never redirects a capture failure to a foreign registered site", async () => {
+    const { config, pending } = captureSetup(); pending.redirectUri = "https://host.example/callback";
+    const response = await handleMcpOAuth(authorizeRequest(config, { scope: "vosio:capture", redirect_uri: pending.redirectUri }), "authorize");
+    expect(response.status).toBe(400); expect(response.headers.get("location")).toBeNull();
+    expect(await response.json()).toMatchObject({ error: "invalid_request" });
+    expect(mocks.custody).not.toHaveBeenCalledWith("pending_create", expect.anything());
+  });
+
   it.each([
-    ["mixed scopes", "vosio:capture vosio:read", extensionRedirect, "invalid_scope"],
-    ["foreign redirect", "vosio:capture", "https://host.example/callback", "invalid_request"]
+    ["mixed scopes", "vosio:capture vosio:read", extensionRedirect, "invalid_scope"]
   ])("returns %s as a redirect with an error to the registered redirect URI", async (_name, scope, redirect, error) => {
     const { config, pending } = captureSetup(); pending.redirectUri = redirect;
     const response = await handleMcpOAuth(authorizeRequest(config, { scope, redirect_uri: redirect }), "authorize");

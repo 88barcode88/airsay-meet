@@ -54,7 +54,7 @@ afterEach(async () => {
 describe("recording chat content", () => {
   // Use a completed historical row distinct from the new immutable client UUID.
   const oldTurn = { answerMarkdown: "Původní odpověď", clientTurnId: "00000000-0000-4000-8000-000000000004",
-    evidence: [], id: "turn-old", model: "gpt-6.1-sol", provider: "openai", question: "Původní otázka",
+    evidence: [], id: "turn-old", model: "gpt-6.2-sol", provider: "openai", question: "Původní otázka",
     safeError: null, status: "completed", usage: { inputTokens: null, outputTokens: null } };
 
   // Edit the controlled input through real DOM events before using its ordinary submit path.
@@ -71,13 +71,13 @@ describe("recording chat content", () => {
     const details = container!.querySelector<HTMLDetailsElement>(".recording-chat-model-settings")!;
     details.open = true;
     const select = details.querySelector<HTMLSelectElement>("select")!;
-    await act(async () => { select.value = "gpt-6-astra"; select.dispatchEvent(new Event("change", { bubbles: true })); });
+    await act(async () => { select.value = "gpt-6.3-astra"; select.dispatchEvent(new Event("change", { bubbles: true })); });
     const max = details.querySelector<HTMLButtonElement>('button[aria-label="Maximum (max)"]')!;
     await act(async () => max.click());
     await act(async () => select.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })));
     expect(details.open).toBe(false);
     expect(document.activeElement).toBe(details.querySelector("summary"));
-    expect(details.querySelector("summary")?.textContent).toContain("GPT-6 Astra · max");
+    expect(details.querySelector("summary")?.textContent).toContain("GPT-6.3 Astra · max");
     expect(new FormData(container!.querySelector("form")!).get("reasoningEffort")).toBe("max");
     expect(textarea.value).toBe("Rozepsaná otázka");
     expect(details.textContent).toContain("zvýšit cenu");
@@ -108,7 +108,7 @@ describe("recording chat content", () => {
     await renderChat();
     const textarea = await writeQuestion();
     const historyList = container!.querySelector(".recording-chat-turns");
-    await renderChat(transcriptId, vi.fn(), "gpt-6-astra", "high");
+    await renderChat(transcriptId, vi.fn(), "gpt-6.3-astra", "high");
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(container!.textContent).toContain("Původní odpověď");
     expect(container!.querySelector(".recording-chat-turns")).toBe(historyList);
@@ -130,7 +130,7 @@ describe("recording chat content", () => {
     expect(container!.querySelector(".recording-chat-turns")).toBe(historyList);
     expect(container!.querySelector("textarea")).toBe(textarea);
     expect(container!.querySelector(".recording-chat-retry")).toBeNull();
-    await renderChat(transcriptId, vi.fn(), "gpt-6-astra", "high");
+    await renderChat(transcriptId, vi.fn(), "gpt-6.3-astra", "high");
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(textarea.value).toBe("Nová otázka");
     expect(container!.querySelectorAll(".recording-chat-answering-dot")).toHaveLength(3);
@@ -192,7 +192,7 @@ describe("recording chat content", () => {
     expect(container!.querySelector(".recording-chat-turn-pending")?.textContent).toContain("Nová otázka");
     expect(container!.querySelectorAll(".recording-chat-answering-dot")).toHaveLength(0);
     expect(container!.textContent).toContain("Spojení bylo přerušeno");
-    await renderChat(transcriptId, vi.fn(), "gpt-6-astra", "high");
+    await renderChat(transcriptId, vi.fn(), "gpt-6.3-astra", "high");
     expect(fetch).toHaveBeenCalledTimes(2);
     await act(async () => container!.querySelector<HTMLButtonElement>(".recording-chat-reconcile")!.click());
     expect(container!.querySelector(".recording-chat-turn-pending")).toBeNull();
@@ -407,7 +407,7 @@ describe("recording chat content", () => {
 
     expect(fetch).toHaveBeenCalledWith(`/api/transcripts/${transcriptId}/chat`, expect.objectContaining({ method: "GET" }));
     expect(container?.textContent).toContain("Zeptejte se na tento přepis.");
-    expect(container?.querySelector<HTMLSelectElement>("select")?.value).toBe("gpt-6.1-sol");
+    expect(container?.querySelector<HTMLSelectElement>("select")?.value).toBe("gpt-6.2-sol");
   });
 
   it("renders stored model, safe markdown and only API-provided evidence", async () => {
@@ -467,7 +467,7 @@ describe("recording chat content", () => {
     expect(fetch).toHaveBeenLastCalledWith(`/api/transcripts/${transcriptId}/chat`, expect.objectContaining({
       body: JSON.stringify({
         clientTurnId: "00000000-0000-4000-8000-000000000003",
-        model: "gpt-6.1-sol",
+        model: "gpt-6.2-sol",
         question: "Jaký je další krok?",
         reasoningEffort: "medium"
       }),
@@ -483,7 +483,7 @@ describe("recording chat content", () => {
         turn: {
           answerMarkdown: "Ano",
           clientTurnId: "00000000-0000-4000-8000-000000000003",
-          evidence: [], id: "turn-1", model: "gpt-6-astra", provider: "openai",
+          evidence: [], id: "turn-1", model: "gpt-6.3-astra", provider: "openai",
           question: "Jaký je další krok?", safeError: null, status: "completed", usage: { inputTokens: null, outputTokens: null }
         }
       }) as never);
@@ -493,13 +493,13 @@ describe("recording chat content", () => {
     const form = container?.querySelector<HTMLFormElement>("form");
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(textarea, "Jaký je další krok?");
     await act(async () => textarea?.dispatchEvent(new Event("input", { bubbles: true })));
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set?.call(modelPicker, "gpt-6-astra");
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set?.call(modelPicker, "gpt-6.3-astra");
     await act(async () => form?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
 
     expect(fetch).toHaveBeenLastCalledWith(`/api/transcripts/${transcriptId}/chat`, expect.objectContaining({
       body: JSON.stringify({
         clientTurnId: "00000000-0000-4000-8000-000000000003",
-        model: "gpt-6-astra",
+        model: "gpt-6.3-astra",
         question: "Jaký je další krok?",
         reasoningEffort: "medium"
       }),
@@ -508,7 +508,7 @@ describe("recording chat content", () => {
   });
 
   it.each([
-    ["gpt-6.1-sol", "xhigh"], ["gpt-6-astra", "max"], ["gemini-3.8-flash", undefined], ["mistral-small-2603", undefined]
+    ["gpt-6.2-sol", "xhigh"], ["gpt-6.3-astra", "max"], ["gemini-3.8-flash", undefined], ["mistral-small-2603", undefined]
   ] as const)("snapshots the current picker choice %s / %s into a new question", async (selectedModel, expectedEffort) => {
     vi.mocked(fetch)
       .mockResolvedValueOnce(response({ thread: null, turns: [] }) as never)
@@ -563,7 +563,7 @@ describe("recording chat content", () => {
       thread: { id: "thread-1", transcriptId },
       turns: [{
         answerMarkdown: null, clientTurnId: "00000000-0000-4000-8000-000000000004", evidence: [],
-        id: "turn-1", model: "gpt-6.1-sol", provider: "openai", question: "Čeká odpověď?",
+        id: "turn-1", model: "gpt-6.2-sol", provider: "openai", question: "Čeká odpověď?",
         safeError: null, status: "running", usage: { inputTokens: null, outputTokens: null }
       }]
     }) as never);
@@ -577,7 +577,7 @@ describe("recording chat content", () => {
     vi.useFakeTimers();
     const runningTurn = {
       answerMarkdown: null, clientTurnId: "00000000-0000-4000-8000-000000000004", evidence: [],
-      id: "turn-1", model: "gpt-6.1-sol", provider: "openai", question: "Čeká odpověď?",
+      id: "turn-1", model: "gpt-6.2-sol", provider: "openai", question: "Čeká odpověď?",
       safeError: null, status: "running", usage: { inputTokens: null, outputTokens: null }
     };
     vi.mocked(fetch)
@@ -601,7 +601,7 @@ describe("recording chat content", () => {
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const runningTurn = {
       answerMarkdown: null, clientTurnId: "00000000-0000-4000-8000-000000000004", evidence: [],
-      id: "turn-1", model: "gpt-6.1-sol", provider: "openai", question: "Čeká odpověď?",
+      id: "turn-1", model: "gpt-6.2-sol", provider: "openai", question: "Čeká odpověď?",
       safeError: null, status: "running", usage: { inputTokens: null, outputTokens: null }
     };
     vi.mocked(fetch)
@@ -622,7 +622,7 @@ describe("recording chat content", () => {
     vi.useFakeTimers();
     const runningTurn = {
       answerMarkdown: null, clientTurnId: "00000000-0000-4000-8000-000000000004", evidence: [],
-      id: "turn-1", model: "gpt-6.1-sol", provider: "openai", question: "Čeká odpověď?",
+      id: "turn-1", model: "gpt-6.2-sol", provider: "openai", question: "Čeká odpověď?",
       safeError: null, status: "running", usage: { inputTokens: null, outputTokens: null }
     };
     let pollSignal: AbortSignal | undefined;
@@ -652,7 +652,7 @@ describe("recording chat content", () => {
         thread: { id: "thread-1", transcriptId },
         turn: {
           answerMarkdown: "Potvrzeno", clientTurnId: firstId, evidence: [], id: "turn-1",
-          model: "gpt-6.1-sol", provider: "openai", question: "Je to uloženo?",
+          model: "gpt-6.2-sol", provider: "openai", question: "Je to uloženo?",
           safeError: null, status: "completed", usage: { inputTokens: null, outputTokens: null }
         }
       }) as never);
@@ -678,7 +678,7 @@ describe("recording chat content", () => {
     if (textarea) textarea.disabled = false;
     if (modelPicker) modelPicker.disabled = false;
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(textarea, "Jiný dotaz");
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set?.call(modelPicker, "gpt-6-astra");
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set?.call(modelPicker, "gpt-6.3-astra");
     await act(async () => {
       textarea?.dispatchEvent(new Event("input", { bubbles: true }));
       modelPicker?.dispatchEvent(new Event("change", { bubbles: true }));
@@ -690,8 +690,8 @@ describe("recording chat content", () => {
       .filter(([, request]) => (request as RequestInit | undefined)?.method === "POST")
       .map(([, request]) => JSON.parse((request as RequestInit).body as string));
     expect(postBodies).toEqual([
-      { clientTurnId: firstId, model: "gpt-6.1-sol", question: "Je to uloženo?", reasoningEffort: "max" },
-      { clientTurnId: firstId, model: "gpt-6.1-sol", question: "Je to uloženo?", reasoningEffort: "max" }
+      { clientTurnId: firstId, model: "gpt-6.2-sol", question: "Je to uloženo?", reasoningEffort: "max" },
+      { clientTurnId: firstId, model: "gpt-6.2-sol", question: "Je to uloženo?", reasoningEffort: "max" }
     ]);
   });
 });

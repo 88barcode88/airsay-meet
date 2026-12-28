@@ -234,7 +234,7 @@ export async function handleMcpOAuth(request: Request, action: "authorize" | "to
       validateMcpRedirect(config, args.redirect_uri);
       const client = await custody("client", { clientId: args.client_id });
       if (!client || !Array.isArray(client.redirects) || !client.redirects.some((uri) => typeof uri === "string" && matchesMcpRedirect(config, uri, args.redirect_uri))) throw new OAuthFailure("invalid_client");
-      // The client and redirect are now verified, so capture (browser extension) failures can safely be returned as a redirect with `error`.
+      // The client and redirect are now verified, but anyone may register a client, so only capture failures of a browser extension are returned as a redirect with `error`.
       const wantsCapture = args.scope.split(/\s+/).includes(MCP_SCOPE_CAPTURE);
       try {
         const id = randomUUID(); const nonce = newOpaqueToken(); const state = newOpaqueToken(); const verifier = newOpaqueToken();
@@ -243,7 +243,7 @@ export async function handleMcpOAuth(request: Request, action: "authorize" | "to
         if ((await custody("pending_create", { id, clientId: args.client_id, redirectUri: args.redirect_uri, resource: config.resourceUrl, state: args.state, challenge: args.code_challenge, scopes, nonceHash: hashToken(nonce), upstreamStateHash: hashToken(state), encrypted: encryptCustody(config.encryptionKey, id, { state, verifier }) }))?.ok !== true) throw new OAuthFailure("temporarily_unavailable", 503);
         response = bindCookies(redirectResponse(`${config.origin}/mcp/consent?request=${id}`, 303), id, nonce);
       } catch (error) {
-        if (!wantsCapture) throw error;
+        if (!wantsCapture || !extensionIdFromRedirect(args.redirect_uri)) throw error;
         const failure = error instanceof OAuthFailure ? error : error instanceof z.ZodError ? new OAuthFailure("invalid_request") : new OAuthFailure("temporarily_unavailable", 503);
         const target = new URL(args.redirect_uri); target.searchParams.set("error", failure.code); if (args.state) target.searchParams.set("state", args.state);
         response = redirectResponse(target, 303);

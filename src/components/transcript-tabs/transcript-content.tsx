@@ -106,7 +106,7 @@ function getPendingTranscriptDescription(activeRecording: RecordingClientView | 
   }
 
   if (activeRecording.status === "uploaded") {
-    return "Audio je uložené. Spusťte Soniox job, potom bude Vosio stav kontrolovat automaticky.";
+    return "Audio je uložené. Spusťte Soniox job, potom bude Airsay Meet stav kontrolovat automaticky.";
   }
 
   return "Čekám na dokončení aktuálního kroku nahrávky.";

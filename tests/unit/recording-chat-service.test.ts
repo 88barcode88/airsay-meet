@@ -47,7 +47,7 @@ function createRunningTurnRow(input: { clientTurnId: string; id: string; started
     created_at: input.startedAt,
     id: input.id,
     input_token_count: null,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.2-sol",
     output_token_count: null,
     prompt_revision_snapshot: 1,
     prompt_text_snapshot: prompt.promptText,
@@ -125,7 +125,7 @@ function createStore() {
 
 const baseInput = {
   clientTurnId,
-  model: "gpt-6.1-sol" as const,
+  model: "gpt-6.2-sol" as const,
   question: "Kdy je termín?",
   transcriptId,
   userId
@@ -143,16 +143,16 @@ describe("recording chat service", () => {
       providerResponseId: null
     }));
 
-    await submitRecordingChatTurn({ ...baseInput, model: "gpt-6-astra", reasoningEffort: "low" }, {
+    await submitRecordingChatTurn({ ...baseInput, model: "gpt-6.3-astra", reasoningEffort: "low" }, {
       now: () => now,
       rateLimit: () => ({ allowed: true, retryAfterSeconds: 0 }),
       runProvider,
       store: fixture.store
     });
 
-    expect(fixture.turns[0]).toMatchObject({ model: "gpt-6-astra", provider_config: { reasoning_effort: "low" }, provider: "openai" });
+    expect(fixture.turns[0]).toMatchObject({ model: "gpt-6.3-astra", provider_config: { reasoning_effort: "low" }, provider: "openai" });
     expect(runProvider).toHaveBeenCalledWith(expect.objectContaining({
-      model: "gpt-6-astra",
+      model: "gpt-6.3-astra",
       provider: "openai"
     }));
   });
@@ -185,9 +185,9 @@ describe("recording chat service", () => {
     const runProvider = vi.fn(async () => ({ inputTokenCount: 1, outputText: '{"answer_markdown":"OK","evidence":[]}', outputTokenCount: 1, providerResponseId: null }));
     await submitRecordingChatTurn({ ...baseInput, reasoningEffort }, { store: fixture.store, runProvider,
       rateLimit: () => ({ allowed: true, retryAfterSeconds: 0 }) });
-    expect(fixture.turns[0]).toMatchObject({ provider_config: { provider_model: "gpt-6.1-sol", reasoning_effort: reasoningEffort } });
+    expect(fixture.turns[0]).toMatchObject({ provider_config: { provider_model: "gpt-6.2-sol", reasoning_effort: reasoningEffort } });
     expect(fixture.turns[0]?.provider_config).not.toHaveProperty("temperature");
-    expect(runProvider).toHaveBeenCalledWith(expect.objectContaining({ model: "gpt-6.1-sol", reasoningEffort }));
+    expect(runProvider).toHaveBeenCalledWith(expect.objectContaining({ model: "gpt-6.2-sol", reasoningEffort }));
   });
 
   it("persists one completed attributed turn with prompt snapshot, usage and verified evidence", async () => {
@@ -209,7 +209,7 @@ describe("recording chat service", () => {
     expect(result.turn).toMatchObject({
       answerMarkdown: "Termín je **v pátek**.",
       evidence: [{ endMs: 2_000, quote: "potvrdila termín v pátek", startMs: 1_400 }],
-      model: "gpt-6.1-sol",
+      model: "gpt-6.2-sol",
       provider: "openai",
       status: "completed",
       usage: { inputTokens: 120, outputTokens: 40 }

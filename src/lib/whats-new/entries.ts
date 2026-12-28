@@ -32,6 +32,34 @@ export const WHATS_NEW_KIND_LABELS: Record<WhatsNewKind, string> = {
 // Newest release first; the first entry's id drives the "unread" dot in the sidebar.
 export const whatsNewReleases: readonly WhatsNewRelease[] = [
   {
+    id: "2026-12-28",
+    label: "Verze 0.4.0",
+    date: "28.12.2026",
+    items: [
+      {
+        id: "airsay-meet",
+        kind: "new",
+        title: "Vosio se teď jmenuje Airsay Meet",
+        summary: "Změnil se název a znak. Adresa, přihlášení, nahrávky i nastavení zůstávají stejné.",
+        detail: "Aplikaci přidanou na plochu telefonu možná uvidíte ještě chvíli pod starým názvem. Když se sám nezmění, odeberte ji z plochy a přidejte znovu."
+      },
+      {
+        id: "december-ai-models",
+        kind: "new",
+        title: "Novější AI modely",
+        summary: "Na výběr jsou GPT-6.2 Sol, GPT-6.3 Astra, Gemini 4 Hydrogen, Neon a Carbon a Mistral Large 4.",
+        detail: "Pokud jste měli jako výchozí starší model, nastavení se samo převede na jeho nástupce. Hotové výstupy se nemění. Gemini 4 Neon a Carbon potřebují placený účet Google AI.",
+        href: "/settings"
+      },
+      {
+        id: "content-security",
+        kind: "improved",
+        title: "Lepší ochrana v prohlížeči",
+        summary: "Stránka smí načítat obsah jen z vlastních a předem povolených adres."
+      }
+    ]
+  },
+  {
     id: "2026-11-06",
     label: "Listopad 2026",
     date: "06.11.2026",
@@ -40,16 +68,16 @@ export const whatsNewReleases: readonly WhatsNewRelease[] = [
         id: "browser-extension",
         kind: "new",
         title: "Nahrávání schůzek přímo z prohlížeče",
-        summary: "Rozšíření Vosio pro Chrome a Edge nahraje schůzku v Google Meet, Teams nebo Zoomu jedním kliknutím a pošle ji do Vosia k přepisu. Vosio přitom nemusíte mít otevřené.",
-        detail: "Rozšíření spárujete se svým Vosiem a v nastavení zvolíte, jestli má nahrávat automaticky, nebo se napřed zeptat. Chrome vyžaduje jedno kliknutí na ikonu rozšíření nebo klávesovou zkratku. Před nahráváním informujte účastníky schůzky.",
+        summary: "Rozšíření Airsay Meet pro Chrome a Edge nahraje schůzku v Google Meet, Teams nebo Zoomu jedním kliknutím a pošle ji do Airsay Meet k přepisu. Airsay Meet přitom nemusíte mít otevřené.",
+        detail: "Rozšíření spárujete se svým Airsay Meet a v nastavení zvolíte, jestli má nahrávat automaticky, nebo se napřed zeptat. Chrome vyžaduje jedno kliknutí na ikonu rozšíření nebo klávesovou zkratku. Před nahráváním informujte účastníky schůzky.",
         href: "/documentation#rozsireni-prohlizece"
       },
       {
         id: "settings-connections",
         kind: "new",
         title: "Přehled připojených aplikací v Nastavení",
-        summary: "V Nastavení vidíte, která rozšíření a AI asistenti mají přístup k vašemu Vosiu, a kterékoli z nich můžete odpojit.",
-        detail: "Po odpojení ztratí aplikace přístup okamžitě. Nahrávky, které už ve Vosiu jsou, zůstanou.",
+        summary: "V Nastavení vidíte, která rozšíření a AI asistenti mají přístup k vašemu Airsay Meet, a kterékoli z nich můžete odpojit.",
+        detail: "Po odpojení ztratí aplikace přístup okamžitě. Nahrávky, které už v Airsay Meet jsou, zůstanou.",
         href: "/settings#settings-connections"
       }
     ]
@@ -94,7 +122,7 @@ export const whatsNewReleases: readonly WhatsNewRelease[] = [
         id: "whats-new-page",
         kind: "new",
         title: "Stránka Novinky",
-        summary: "Tady se dozvíte, co se ve Vosiu změnilo. U položky, která se vás týká, rovnou otevřete příslušné místo v aplikaci.",
+        summary: "Tady se dozvíte, co se v Airsay Meet změnilo. U položky, která se vás týká, rovnou otevřete příslušné místo v aplikaci.",
         detail: "Tečka u položky Novinky v menu zmizí, jakmile stránku otevřete."
       },
       {

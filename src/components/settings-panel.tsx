@@ -586,7 +586,7 @@ export function SettingsPanel({ accountEmail, disableAccountSecurity = false, di
         </section>
 
         <section className="settings-section settings-diagnostics" aria-labelledby="settings-diagnostics">
-          <div className="settings-section-heading"><h2 id="settings-diagnostics">Diagnostika a využití</h2><p>Měsíční souhrn z řádků Vosio; ceny jsou orientační odhad.</p></div>
+          <div className="settings-section-heading"><h2 id="settings-diagnostics">Diagnostika a využití</h2><p>Měsíční souhrn z dat aplikace; ceny jsou orientační odhad.</p></div>
           <UsageContent state={usageState} />
         </section>
         <section className="settings-section settings-technical-section">

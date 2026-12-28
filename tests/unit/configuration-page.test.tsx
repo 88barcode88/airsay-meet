@@ -40,7 +40,7 @@ describe("configuration diagnostics page", () => {
     const markup = renderToStaticMarkup(createElement(ConfigurationPage));
 
     expect(markup).toContain("Veřejná konfigurace je připravená");
-    expect(markup).toContain("Vosio · Produkce");
+    expect(markup).toContain("Airsay Meet · Produkce");
     expect(markup).not.toContain("test-publishable-key");
     expect(markup).not.toContain("https://example.supabase.co");
   });
@@ -67,7 +67,7 @@ describe("configuration diagnostics page", () => {
 
     const markup = renderToStaticMarkup(createElement(ConfigurationPage));
 
-    expect(markup).toContain(`Vosio · ${label}`);
+    expect(markup).toContain(`Airsay Meet · ${label}`);
   });
 
   it("does not import a Supabase client and keeps the route stylesheet overflow-safe", () => {

@@ -4,6 +4,24 @@ Všechny významné změny Vosia jsou vedené v tomto souboru. Projekt použív�
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
+### Added
+
+- AI modely GPT-6.2 Sol (výchozí), GPT-6.3 Astra, Gemini 4 Hydrogen, Neon a Carbon a Mistral Large 4. Mistral Large 4 se volá s `reasoning_effort: medium`; z odpovědi se čtou jen textové části, ne úvahy. Gemini 4 se volá bez teploty.
+- Content-Security-Policy s jednorázovým nonce pro každý požadavek (`src/lib/security/content-security-policy.ts`, nastavuje `proxy.ts`).
+
+### Changed
+
+- Aplikace se uživatelům představuje jako Airsay Meet, včetně znaku, e-mailových šablon a rozšíření prohlížeče. Technické názvy (`vosio-mcp`, scopes `vosio:*`, cookies, klíče úložiště, hlavička webhooku, adresa webu) zůstávají.
+- Uložené volby GPT-6.1 Sol, GPT-6 Astra, Gemini 3.6 Flash a Mistral Large 3 se převedou na nástupce. Rozpracované úlohy doběhnou na původním modelu. Vyžaduje migraci `20261228100000_december_ai_models.sql` těsně před nasazením webu.
+
+### Security
+
+- Odpovědi už neposílají hlavičku `X-Powered-By`.
+
+## Starší nevydané změny
+
 ### Added
 
 - Po uložení živé nahrávky detail jednou nabídne pojmenování (parametr `rename=1`, `RecordingRenamePrompt`); Později parametr odstraní.

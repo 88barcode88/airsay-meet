@@ -37,7 +37,7 @@ export async function startPairing(address: string): Promise<PairStep> {
     granted = false;
   }
   if (!granted) {
-    return { kind: "error", message: "Bez přístupu k webu Vosia nelze zjistit nastavení připojení. Povolte přístup k adrese, kterou jste zadali, a zkuste to znovu." };
+    return { kind: "error", message: "Bez přístupu k webu Airsay Meet nelze zjistit nastavení připojení. Povolte přístup k adrese, kterou jste zadali, a zkuste to znovu." };
   }
   let discovery: Discovery;
   try {
@@ -59,7 +59,7 @@ export async function continuePairing(discovery: Discovery): Promise<PairStep> {
     granted = false;
   }
   if (!granted) {
-    return { kind: "error", message: "Bez přístupu k serveru Vosia (úložiště a přihlášení) nelze nahrávky odesílat. Povolte přístup a zkuste to znovu." };
+    return { kind: "error", message: "Bez přístupu k serveru Airsay Meet (úložiště a přihlášení) nelze nahrávky odesílat. Povolte přístup a zkuste to znovu." };
   }
   return complete(discovery);
 }

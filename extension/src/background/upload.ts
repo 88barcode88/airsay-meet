@@ -145,7 +145,7 @@ async function uploadSession(initial: StoredSession): Promise<void> {
       const source = parts[part.index];
       if (!source) continue;
       if (!isHttpsOnOrigin(part.uploadUrl, resourceOrigin)) {
-        throw new CaptureApiError(422, "invalid_upload_url", "Server vrátil neplatnou adresu pro nahrání audia (musí být HTTPS na serveru Vosia).");
+        throw new CaptureApiError(422, "invalid_upload_url", "Server vrátil neplatnou adresu pro nahrání audia (musí být HTTPS na serveru Airsay Meet).");
       }
       try {
         await putWithRetry(part.uploadUrl, await store.getPartBlob(session.id, source.part, UPLOAD_MIME), config.storage.apiKey);
@@ -196,7 +196,7 @@ async function handleFailure(sessionId: string, error: unknown): Promise<"contin
     return "stop";
   }
   if (error instanceof CaptureApiError && error.status === 410) {
-    await patch(session, { status: "remote-deleted", lastError: "Nahrávka byla ve Vosiu smazána. Lokální kopii můžete stáhnout nebo smazat." });
+    await patch(session, { status: "remote-deleted", lastError: "Nahrávka byla v Airsay Meet smazána. Lokální kopii můžete stáhnout nebo smazat." });
     return "continue";
   }
   const transient = (error instanceof CaptureApiError && error.retryable) || (error instanceof PairingError && (error.code === "network" || error.code === "server")) || !(error instanceof CaptureApiError);

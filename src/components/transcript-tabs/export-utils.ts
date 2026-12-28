@@ -193,7 +193,7 @@ export function buildRecordingExportMarkdown(
   activeTranscript: TranscriptRow | null,
   aiOutputs: AiOutputView[]
 ) {
-  const title = activeRecording?.title ?? "Vosio nahrávka";
+  const title = activeRecording?.title ?? "Nahrávka Airsay Meet";
   const metadata = [
     `- Datum: ${activeRecording ? formatRecordingDate(activeRecording.created_at) : "bez data"}`,
     `- Stav: ${activeRecording?.status ?? "bez nahrávky"}`,
