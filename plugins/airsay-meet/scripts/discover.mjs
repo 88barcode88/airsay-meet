@@ -7,18 +7,18 @@ import console from "node:console";
 
 // Accept one explicit HTTPS installation origin, without credentials or URL normalization.
 export function validateWebOrigin(value) {
-  if (typeof value !== "string" || /[\s\\?#]/.test(value)) throw new Error("Zadejte HTTPS adresu svého Vosia bez cesty, parametrů a přihlašovacích údajů.");
+  if (typeof value !== "string" || /[\s\\?#]/.test(value)) throw new Error("Zadejte HTTPS adresu svého Airsay Meet bez cesty, parametrů a přihlašovacích údajů.");
   const url = new URL(value);
-  if (url.protocol !== "https:" || url.username || url.password || url.origin !== value) throw new Error("Zadejte kanonickou HTTPS adresu svého Vosia, například https://vosio.example.");
+  if (url.protocol !== "https:" || url.username || url.password || url.origin !== value) throw new Error("Zadejte kanonickou HTTPS adresu svého Airsay Meet, například https://vosio.example.");
   return url.origin;
 }
 
-// Pin discovery to the selected web issuer and the exact remote Vosio resource.
+// Pin discovery to the selected web issuer and the exact remote Airsay Meet resource.
 export function readInstallation(webOrigin, metadata) {
   const origin = validateWebOrigin(webOrigin);
-  if (!metadata || typeof metadata !== "object" || metadata.issuer !== origin || metadata.authorization_endpoint !== `${origin}/api/mcp/oauth/authorize` || typeof metadata.token_endpoint !== "string") throw new Error("Vosio nevrátilo očekávanou OAuth konfiguraci této instalace.");
+  if (!metadata || typeof metadata !== "object" || metadata.issuer !== origin || metadata.authorization_endpoint !== `${origin}/api/mcp/oauth/authorize` || typeof metadata.token_endpoint !== "string") throw new Error("Airsay Meet nevrátilo očekávanou OAuth konfiguraci této instalace.");
   const token = new URL(metadata.token_endpoint);
-  if (/[\s\\?#]/.test(metadata.token_endpoint) || token.protocol !== "https:" || token.username || token.password || token.pathname !== "/functions/v1/vosio-mcp/oauth/token" || token.href !== metadata.token_endpoint) throw new Error("Vosio nevrátilo kanonický HTTPS MCP endpoint.");
+  if (/[\s\\?#]/.test(metadata.token_endpoint) || token.protocol !== "https:" || token.username || token.password || token.pathname !== "/functions/v1/vosio-mcp/oauth/token" || token.href !== metadata.token_endpoint) throw new Error("Airsay Meet nevrátilo kanonický HTTPS MCP endpoint.");
   const mcpUrl = `${token.origin}/functions/v1/vosio-mcp`;
   if (metadata.registration_endpoint !== `${mcpUrl}/oauth/register` || metadata.revocation_endpoint !== `${mcpUrl}/oauth/revoke` || !Array.isArray(metadata.code_challenge_methods_supported) || !metadata.code_challenge_methods_supported.includes("S256")) throw new Error("Tato instalace nepodporuje požadované osobní připojení s automatickou registrací a PKCE.");
   const id = createHash("sha256").update(mcpUrl).digest("hex").slice(0, 16);
@@ -29,9 +29,9 @@ export function readInstallation(webOrigin, metadata) {
 export async function discoverInstallation(webOrigin, fetcher = globalThis.fetch) {
   const origin = validateWebOrigin(webOrigin);
   const response = await fetcher(`${origin}/.well-known/oauth-authorization-server`, { redirect: "error", credentials: "omit", signal: globalThis.AbortSignal.timeout(15000), headers: { Accept: "application/json" } });
-  if (!response.ok) throw new Error("MCP není na tomto Vosiu dostupné. Správce musí nejprve nasadit a zapnout Vosio MCP.");
+  if (!response.ok) throw new Error("MCP není na tomto Airsay Meet dostupné. Správce musí nejprve nasadit a zapnout Airsay Meet MCP.");
   const reader = response.body?.getReader();
-  if (!reader) throw new Error("Vosio nevrátilo OAuth konfiguraci.");
+  if (!reader) throw new Error("Airsay Meet nevrátilo OAuth konfiguraci.");
   let bytes = new Uint8Array();
   try {
     for (;;) {
@@ -52,5 +52,5 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  main().catch(() => { console.error("Připojení se nepodařilo ověřit. Zkontrolujte HTTPS adresu svého Vosia a dostupnost jeho MCP. Žádné připojení nebylo změněno."); process.exitCode = 1; });
+  main().catch(() => { console.error("Připojení se nepodařilo ověřit. Zkontrolujte HTTPS adresu svého Airsay Meet a dostupnost jeho MCP. Žádné připojení nebylo změněno."); process.exitCode = 1; });
 }

@@ -193,7 +193,7 @@ origin, public Supabase URL and confidential upstream client ID. Identity is
 immutable; configure retries preserve current activation. Only service-role RPC
 can enable/disable it, not a user JWT. No secret belongs in this record.
 
-The public source includes the Function, web consent/discovery routes and migration chain. Follow the Czech [owner setup](../../plugins/vosio/SETUP.md), then verify personal OAuth and two-account permissions on your selected installation. Source verification does not establish its deployment or activation.
+The public source includes the Function, web consent/discovery routes and migration chain. Follow the Czech [owner setup](../../plugins/airsay-meet/SETUP.md), then verify personal OAuth and two-account permissions on your selected installation. Source verification does not establish its deployment or activation.
 
 Exactly two MCP secrets belong in Supabase: `MCP_TOKEN_ENCRYPTION_KEY` and
 `MCP_SUPABASE_CLIENT_SECRET`. Runtime URL and keys use Supabase-provided variables:
@@ -206,7 +206,7 @@ Hosted and self-hosted installations distinguish public HTTPS Supabase URL (reso
 JWT issuer and browser authorization) from internal service URL (Auth/DB/Storage calls).
 Canonical addresses never come from Host/Forwarded headers. Self-hosted operators
 must verify compatible Auth OAuth/session APIs, gateway routes and Edge runtime before
-setup. See [operator setup](../../plugins/vosio/SETUP.md) for the explicit attestation,
+setup. See [operator setup](../../plugins/airsay-meet/SETUP.md) for the explicit attestation,
 secret installation and recovery requirements. No automatic platform upgrade occurs.
 
 The web issuer remains `https://your-vosio.example`; its standard
@@ -234,7 +234,7 @@ Upstream Supabase Auth DCR stays off; only the existing Vosio bridge admits clie
    never repair a migration ledger or run blind `db push`.
 3. Use `npm run setup:mcp -- --project-ref <ref> --supabase-url https://<ref>.supabase.co
    --web-origin https://your-vosio.example --upstream-client-id <confirmed-id>` for
-   read-only preparation. The [setup contract](../../plugins/vosio/SETUP.md) explains
+   read-only preparation. The [setup contract](../../plugins/airsay-meet/SETUP.md) explains
    explicit apply, receipts, two secrets and optional advanced downstream registration. A lost
    one-time client secret never authorizes automatic recreate/rotation.
 4. Deploy only the prepared `vosio-mcp` Function and matching web with installation

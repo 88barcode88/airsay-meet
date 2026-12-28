@@ -1,10 +1,10 @@
 # Airsay Meet
 
-Airsay Meet (dříve Vosio) je Next.js PWA pro nahrávání a upload audia, live i souborové přepisy přes Soniox, uložené AI výstupy, úkoly, chat nad přepisem a volitelné sdílení nahrávek s kolegy. Technické názvy (repozitář, `vosio-mcp`, plugin, scopes) zůstávají `vosio`.
+Airsay Meet (dříve Vosio) je Next.js PWA pro nahrávání a upload audia, live i souborové přepisy přes Soniox, uložené AI výstupy, úkoly, chat nad přepisem a volitelné sdílení nahrávek s kolegy. Repozitář i plugin se jmenují `airsay-meet`; technické názvy `vosio-mcp`, scopes `vosio:*` a příkazy MCP zůstávají.
 
 Toto je veřejný zdrojový repozitář aplikace. Aktuální aplikace `0.4.0` obsahuje celé produktové funkce aktuální vývojové verze, migrační řetězec, MCP server i univerzální plugin. Neobsahuje cizí účty, API klíče ani uživatelská data. Každá instalace používá vlastní Supabase, Soniox, web a případné AI poskytovatele.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F88barcode88%2Fvosio&project-name=vosio&repository-name=vosio&env=NEXT_PUBLIC_SUPABASE_URL%2CNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY%2CNEXT_PUBLIC_APP_URL%2CSUPABASE_SERVICE_ROLE_KEY%2CSONIOX_API_KEY%2COPENAI_API_KEY&envDescription=Use%20your%20own%20Supabase%2C%20Soniox%20and%20AI%20accounts.&envLink=https%3A%2F%2Fgithub.com%2F88barcode88%2Fvosio%23nastaven%C3%AD)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F88barcode88%2Fairsay-meet&project-name=airsay-meet&repository-name=airsay-meet&env=NEXT_PUBLIC_SUPABASE_URL%2CNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY%2CNEXT_PUBLIC_APP_URL%2CSUPABASE_SERVICE_ROLE_KEY%2CSONIOX_API_KEY%2COPENAI_API_KEY&envDescription=Use%20your%20own%20Supabase%2C%20Soniox%20and%20AI%20accounts.&envLink=https%3A%2F%2Fgithub.com%2F88barcode88%2Fairsay-meet%23nastaven%C3%AD)
 
 ## Co aplikace obsahuje
 
@@ -14,8 +14,15 @@ Toto je veřejný zdrojový repozitář aplikace. Aktuální aplikace `0.4.0` ob
 - Osobní používání bez týmu a volitelné projektové/individuální sdílení s rolemi, pozvánkami a aktuálními serverovými oprávněními.
 - Durable souborové přepisy a recovery původní operace; nejasný provider request se automaticky neopakuje.
 - Uložené AI výstupy, checklist, časovou osu, model/reasoning picker a chat nad přepisem; OpenAI, volitelně Gemini a Mistral.
-- Vzdálený Vosio MCP přes Supabase Edge Function, osobní OAuth/PKCE, automatickou registraci Codex/Claude a odvolání přístupu.
+- Vzdálený Airsay Meet MCP přes Supabase Edge Function, osobní OAuth/PKCE, automatickou registraci Codex/Claude a odvolání přístupu.
 - Jeden společný Codex plugin: při nastavení si každý vybere vlastní instalaci. Serverová URL autora ani jeho klíče v balíčku nejsou.
+
+## Ke stažení do počítače
+
+Doplňky jsou zdarma v [posledním vydání](https://github.com/88barcode88/airsay-meet/releases/latest). Oba potřebují vlastní běžící instalaci Airsay Meet.
+
+- **Rozšíření pro Chrome a Edge** (`airsay-meet-extension-0.4.0.zip`) nahrává online schůzky z Google Meet, Teams a Zoomu v prohlížeči. [Jak ho nainstalovat](extension/README.md#instalace-ze-staženého-zipu).
+- **Plugin pro Codex** (`airsay-meet-plugin-0.4.0.zip`) hledá v nahrávkách, přepisech a úkolech. [Jak ho nainstalovat](plugins/airsay-meet/README.md).
 
 ## Nastavení
 
@@ -73,16 +80,16 @@ Lokální aplikace běží na `http://127.0.0.1:3047`. HTTPS je vyžadované pro
 
 ## Připojení v Codexu a Claude Code
 
-Správce jednou připraví vlastní server podle [českého MCP setupu](plugins/vosio/SETUP.md). Zdroj obsahuje Function `supabase/functions/vosio-mcp`, OAuth bridge, consent stránky, discovery i potřebné migrace. MCP je do výslovné konfigurace a aktivace vypnuté.
+Správce jednou připraví vlastní server podle [českého MCP setupu](plugins/airsay-meet/SETUP.md). Zdroj obsahuje Function `supabase/functions/vosio-mcp`, OAuth bridge, consent stránky, discovery i potřebné migrace. MCP je do výslovné konfigurace a aktivace vypnuté.
 
 Pak každý uživatel nainstaluje společný plugin:
 
 ```powershell
-codex.cmd plugin marketplace add 88barcode88/vosio --ref main --sparse .agents/plugins --sparse plugins/vosio
-codex.cmd plugin add vosio@vosio-community
+codex.cmd plugin marketplace add 88barcode88/airsay-meet --ref main --sparse .agents/plugins --sparse plugins/airsay-meet
+codex.cmd plugin add airsay-meet@airsay-meet
 ```
 
-Restartujte Codex, spusťte setup pluginu Vosio a zadejte adresu **svého** webu. Osobně se přihlaste a potvrďte přístup. Klient nepotřebuje zdroj aplikace, Supabase service role, Client Secret ani provider klíče. [Použití a aktualizace pluginu](plugins/vosio/README.md).
+Restartujte Codex, spusťte setup pluginu Airsay Meet a zadejte adresu **svého** webu. Osobně se přihlaste a potvrďte přístup. Klient nepotřebuje zdroj aplikace, Supabase service role, Client Secret ani provider klíče. [Použití a aktualizace pluginu](plugins/airsay-meet/README.md).
 
 Pro Claude Code přidejte vlastní Function URL a dokončete přihlášení v `/mcp`:
 

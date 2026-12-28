@@ -1,10 +1,10 @@
 {
-  "name": "vosio-community",
-  "interface": { "displayName": "Vosio Community" },
+  "name": "airsay-meet",
+  "interface": { "displayName": "Airsay Meet" },
   "plugins": [
     {
-      "name": "vosio",
-      "source": { "source": "local", "path": "./plugins/vosio" },
+      "name": "airsay-meet",
+      "source": { "source": "local", "path": "./plugins/airsay-meet" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

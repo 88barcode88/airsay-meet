@@ -1,0 +1,15 @@
+{
+  "name": "airsay-meet",
+  "version": "0.4.0",
+  "description": "Work with recordings, transcripts and saved tasks in your own Airsay Meet installation.",
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": { "onboardingSkill": "./skills/setup/SKILL.md" }
+  },
+  "interface": {
+    "displayName": "Airsay Meet",
+    "shortDescription": "Vaše nahrávky, přepisy a úkoly",
+    "longDescription": "Připojte vlastní instalaci Airsay Meet osobním přihlášením. Vyhledávejte nahrávky, přepisy a uložené úkoly; měňte názvy, mluvčí a stav úkolů podle svých oprávnění.",
+    "capabilities": ["Read", "Write"]
+  }
+}
