@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { discoverInstallation, readInstallation, validateWebOrigin } from "../../plugins/vosio/scripts/discover.mjs";
+import { discoverInstallation, readInstallation, validateWebOrigin } from "../../plugins/airsay-meet/scripts/discover.mjs";
 
 // Represent two independent deployments whose public metadata is never a credential.
 function metadata(web = "https://first.example", resource = "https://first-backend.example/functions/v1/vosio-mcp") {
@@ -64,13 +64,13 @@ describe("public installation-neutral Vosio plugin", () => {
   });
 
   it("ships a runnable onboarding skill and no bundled target or private source reference", () => {
-    const root = resolve("plugins/vosio");
+    const root = resolve("plugins/airsay-meet");
     const manifest = JSON.parse(readFileSync(resolve(root, "plugin.json"), "utf8"));
     const overlay = JSON.parse(readFileSync(resolve(root, ".codex-plugin/plugin.json"), "utf8"));
     const catalog = JSON.parse(readFileSync(resolve(".agents/plugins/marketplace.json"), "utf8"));
     expect(manifest.extensions["com.openai"].onboardingSkill).toBe("./skills/setup/SKILL.md");
     expect(overlay.version).toBe(manifest.version);
-    expect(catalog.plugins[0].source.path).toBe("./plugins/vosio");
+    expect(catalog.plugins[0].source.path).toBe("./plugins/airsay-meet");
     expect(readdirSync(resolve(root, "skills")).sort()).toEqual(["edit-recording", "find-recordings", "review-tasks", "setup"]);
     const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => readFileSync(resolve(entry.parentPath, entry.name), "utf8")).join("\n");
     expect(files).not.toMatch(/https:\/\/[a-z0-9]+\.supabase\.co|vosio-app\.vercel\.app|88barcode88\/vosio-app|client_secret|service_role/);

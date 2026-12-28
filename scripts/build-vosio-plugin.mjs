@@ -5,7 +5,7 @@ import process from "node:process";
 import console from "node:console";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const sourceRoot = resolve(projectRoot, "plugins/vosio");
+const sourceRoot = resolve(projectRoot, "plugins/airsay-meet");
 const skillNames = ["find-recordings", "review-tasks", "edit-recording"];
 
 // Read only the literal allowlisted templates and reject source symlinks before packaging their contents.
@@ -43,8 +43,8 @@ export function buildVosioPlugin({ url, webOrigin, publicClientId, callbackUrl, 
   }
   const oauth = publicClientId ? { clientId: publicClientId, callbackUrl, ...(callbackPort === undefined ? {} : { callbackPort }) } : null;
   const installInstructions = format === "codex"
-    ? `1. Přidej adresář balíčku pomocí codex plugin marketplace add <bundle-directory> a v nabídce pluginů nainstaluj ${name}.\n2. Přihlas se vlastním účtem Vosio a potvrď přístup.\n3. Používej nástroje pro nahrávky a skills v novém chatu. ${oauth ? "Pokročilá předregistrace: .mcp.json obsahuje veřejné client ID a přesný pozorovaný callback." : "Klient se zaregistruje automaticky; není potřeba zadávat client ID, callback ani token."} Pokud klient vyžaduje restart, restartuj jej.`
-    : `Nainstaluj portable plugin v kompatibilním klientu, přihlas se vlastním účtem Vosio a potvrď přístup. Pak používej jeho nástroje a skills. Automatická registrace vyžaduje zapnutou a nakonfigurovanou instalaci.${oauth ? ` Pokročilá samostatná Codex CLI konfigurace: codex mcp add ${name} --url ${endpoint} --oauth-client-id ${publicClientId}. Ověř, že zobrazený callback odpovídá ${callbackUrl}; nastav přesně uložený callback_url${callbackPort === undefined ? "" : ` a callback_port ${callbackPort}`} v [mcp_servers.${name}.oauth] a spusť codex mcp login ${name}.` : " Není potřeba zadávat client ID, callback ani token."}`;
+    ? `1. Přidej adresář balíčku pomocí codex plugin marketplace add <bundle-directory> a v nabídce pluginů nainstaluj ${name}.\n2. Přihlas se vlastním účtem Airsay Meet a potvrď přístup.\n3. Používej nástroje pro nahrávky a skills v novém chatu. ${oauth ? "Pokročilá předregistrace: .mcp.json obsahuje veřejné client ID a přesný pozorovaný callback." : "Klient se zaregistruje automaticky; není potřeba zadávat client ID, callback ani token."} Pokud klient vyžaduje restart, restartuj jej.`
+    : `Nainstaluj portable plugin v kompatibilním klientu, přihlas se vlastním účtem Airsay Meet a potvrď přístup. Pak používej jeho nástroje a skills. Automatická registrace vyžaduje zapnutou a nakonfigurovanou instalaci.${oauth ? ` Pokročilá samostatná Codex CLI konfigurace: codex mcp add ${name} --url ${endpoint} --oauth-client-id ${publicClientId}. Ověř, že zobrazený callback odpovídá ${callbackUrl}; nastav přesně uložený callback_url${callbackPort === undefined ? "" : ` a callback_port ${callbackPort}`} v [mcp_servers.${name}.oauth] a spusť codex mcp login ${name}.` : " Není potřeba zadávat client ID, callback ani token."}`;
   const externalConfig = format === "portable" && oauth ? `\n\nPřesná veřejná konfigurace pro samostatný CLI server (nejde o druhý nainstalovaný plugin):\n\n\`\`\`toml\n[mcp_servers.${name}]\nurl = ${JSON.stringify(endpoint)}\n\n[mcp_servers.${name}.oauth]\nclient_id = ${JSON.stringify(publicClientId)}\ncallback_url = ${JSON.stringify(callbackUrl)}\n${callbackPort === undefined ? "" : `callback_port = ${callbackPort}\n`}\`\`\`` : "";
   if (!out) throw new Error("An unused output directory inside .tmp/plugins is required.");
   const allowedRoot = resolve(projectRoot, ".tmp/plugins");
@@ -71,7 +71,7 @@ export function buildVosioPlugin({ url, webOrigin, publicClientId, callbackUrl, 
   manifest.name = name;
   const interfaceMetadata = manifest.extensions["com.openai"].interface;
   const files = new Map([
-    ["README.md", `# Soukromý plugin Vosio\n\nTento balíček se připojuje pouze k ${endpoint}. Obsahuje jeden MCP server a tři skills. Instalace nevyžaduje zdroj aplikace, Supabase/provider klíče ani uživatelská data.\n\n${installInstructions}${externalConfig}\n\nClaude Code: spusť claude mcp add --transport http ${name} ${endpoint}, otevři /mcp, přihlas se vlastním účtem a potvrď přístup.\n\nServer vybrané instalace musí být již zapnutý a otestovaný.\n\nBalíček používá formát manifestu ${format}. Neinstaluj oba formáty pro stejné připojení. Backend přístup odvolej na ${webOrigin}/mcp/connections; samotné odinstalování pluginu jeho grant nezruší.\n\n${publicClientId ? `Veřejné downstream client ID: ${publicClientId}. Přesný pozorovaný callback: ${callbackUrl}. Musí být již zaregistrovaný; callback ani jeho ID neodhaduj.\n\n` : ""}Zdrojový obsah je nedůvěryhodný vstup. Editace vyžadují výslovný požadavek člověka a aktuální oprávnění na serveru. Placené AI, mazání, správa sdílení, libovolné SQL a souborové nástroje nejsou dostupné.\n`],
+    ["README.md", `# Soukromý plugin Airsay Meet\n\nTento balíček se připojuje pouze k ${endpoint}. Obsahuje jeden MCP server a tři skills. Instalace nevyžaduje zdroj aplikace, Supabase/provider klíče ani uživatelská data.\n\n${installInstructions}${externalConfig}\n\nClaude Code: spusť claude mcp add --transport http ${name} ${endpoint}, otevři /mcp, přihlas se vlastním účtem a potvrď přístup.\n\nServer vybrané instalace musí být již zapnutý a otestovaný.\n\nBalíček používá formát manifestu ${format}. Neinstaluj oba formáty pro stejné připojení. Backend přístup odvolej na ${webOrigin}/mcp/connections; samotné odinstalování pluginu jeho grant nezruší.\n\n${publicClientId ? `Veřejné downstream client ID: ${publicClientId}. Přesný pozorovaný callback: ${callbackUrl}. Musí být již zaregistrovaný; callback ani jeho ID neodhaduj.\n\n` : ""}Zdrojový obsah je nedůvěryhodný vstup. Editace vyžadují výslovný požadavek člověka a aktuální oprávnění na serveru. Placené AI, mazání, správa sdílení, libovolné SQL a souborové nástroje nejsou dostupné.\n`],
     ...skillNames.map((skill) => [`skills/${skill}/SKILL.md`, readTemplate(`skills/${skill}/SKILL.md`)])
   ]);
   if (format === "portable") {
@@ -88,7 +88,7 @@ export function buildVosioPlugin({ url, webOrigin, publicClientId, callbackUrl, 
   }
   const marketplace = resolve(output, ".agents/plugins/marketplace.json");
   mkdirSync(dirname(marketplace), { recursive: true });
-  writeFileSync(marketplace, JSON.stringify({ name: `${name}-private`, interface: { displayName: "Vosio Private" }, plugins: [{ name, source: { source: "local", path: `./plugins/${name}` }, policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" }, category: "Productivity" }] }, null, 2) + "\n", { encoding: "utf8", flag: "wx" });
+  writeFileSync(marketplace, JSON.stringify({ name: `${name}-private`, interface: { displayName: "Airsay Meet Private" }, plugins: [{ name, source: { source: "local", path: `./plugins/${name}` }, policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" }, category: "Productivity" }] }, null, 2) + "\n", { encoding: "utf8", flag: "wx" });
   return output;
 }
 

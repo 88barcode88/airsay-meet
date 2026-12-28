@@ -4,6 +4,15 @@ Manifest V3 rozšíření, které nahrává online schůzky (Google Meet, Micros
 
 Kontrakt serveru: `docs/api/browser-extension-capture.md`. Označení D1–D8 níže jsou interní čísla návrhových rozhodnutí; podstata každého je popsaná přímo u něj.
 
+## Instalace ze staženého ZIPu
+
+1. Z [posledního vydání](https://github.com/88barcode88/airsay-meet/releases/latest) stáhněte `airsay-meet-extension-0.4.0.zip` a rozbalte ho do složky, kterou nebudete mazat ani přesouvat. Prohlížeč z ní rozšíření načítá a podle její cesty určuje jeho ID.
+2. V Chromu otevřete `chrome://extensions`, v Edge `edge://extensions`, a zapněte režim pro vývojáře.
+3. Klikněte na „Načíst rozbalené“ a vyberte rozbalenou složku.
+4. Otevřete nastavení rozšíření, zadejte adresu svého Airsay Meet a přihlaste se.
+
+Rozšíření zatím není v Chrome Web Store ani v Edge Add-ons, proto se samo neaktualizuje. Novou verzi rozbalte do stejné složky a na stránce rozšíření klikněte na „Znovu načíst“. Vaše instalace musí mít zapnuté MCP s rozhraním pro nahrávání (viz [Návod pro self-hostery](#návod-pro-self-hostery)).
+
 ## Sestavení
 
 ```bash

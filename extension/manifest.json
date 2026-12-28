@@ -3,7 +3,7 @@
   "name": "Airsay Meet – nahrávání schůzek",
   "short_name": "Airsay Meet",
   "description": "Nahrává online schůzky (Google Meet, Teams, Zoom) do vašeho vlastního Airsay Meet k přepisu.",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon-16.png",

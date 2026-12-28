@@ -12,7 +12,7 @@ See [portable email setup](../docs/api/invitation-email-setup.md).
 
 ## MCP and current application
 
-The public source includes project sharing/capture/recovery, model/checklist forwards, and the remote MCP OAuth bridge/Function. For your own installation follow the Czech [MCP setup](../plugins/vosio/SETUP.md); no author target, secrets or OAuth client are supplied. Source publication never activates MCP, retention or a scheduler.
+The public source includes project sharing/capture/recovery, model/checklist forwards, and the remote MCP OAuth bridge/Function. For your own installation follow the Czech [MCP setup](../plugins/airsay-meet/SETUP.md); no author target, secrets or OAuth client are supplied. Source publication never activates MCP, retention or a scheduler.
 
 ## Fresh Project
 

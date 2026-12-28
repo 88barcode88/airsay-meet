@@ -8,11 +8,13 @@ Všechny významné změny Vosia jsou vedené v tomto souboru. Projekt použív�
 
 ### Added
 
+- Rozšíření pro Chrome a Edge a plugin pro Codex jsou ke stažení jako ZIP u vydání na GitHubu, zdarma a s číslem verze 0.4.0.
 - AI modely GPT-6.2 Sol (výchozí), GPT-6.3 Astra, Gemini 4 Hydrogen, Neon a Carbon a Mistral Large 4. Mistral Large 4 se volá s `reasoning_effort: medium`; z odpovědi se čtou jen textové části, ne úvahy. Gemini 4 se volá bez teploty.
 - Content-Security-Policy s jednorázovým nonce pro každý požadavek (`src/lib/security/content-security-policy.ts`, nastavuje `proxy.ts`).
 
 ### Changed
 
+- Plugin pro Codex se jmenuje `airsay-meet@airsay-meet` (dříve `vosio@vosio-community`) a veřejný repozitář `88barcode88/airsay-meet`. Název připojení `vosio-<identifikátor>` se nemění, stávající přihlášení proto platí dál.
 - Aplikace se uživatelům představuje jako Airsay Meet, včetně znaku, e-mailových šablon a rozšíření prohlížeče. Technické názvy (`vosio-mcp`, scopes `vosio:*`, cookies, klíče úložiště, hlavička webhooku, adresa webu) zůstávají.
 - Uložené volby GPT-6.1 Sol, GPT-6 Astra, Gemini 3.6 Flash a Mistral Large 3 se převedou na nástupce. Rozpracované úlohy doběhnou na původním modelu. Vyžaduje migraci `20261228100000_december_ai_models.sql` těsně před nasazením webu.
 
@@ -81,7 +83,7 @@ Všechny významné změny Vosia jsou vedené v tomto souboru. Projekt použív�
 - Typecheck, lint, 2 333 unit testů, produkční build a MCP/Deno kontroly prošly. Produkční dependency audit má nula nálezů.
 - Nový řetězec všech 41 migrací i upgrade 17 + 24 prošly na disposable PostgreSQL; 12 pgTAP souborů ověřilo 1 146 assertions. Desktop/mobile fixture testy: 48 prošlo.
 - MCP má 67 ověřených SQL případů a 9 skutečných závodů; recovery prošlo 12 skupinami. Setup čtyř isolation fixtures prošel, jejich permutace čekají na `isolationtester`.
-- [Český MCP setup](plugins/vosio/SETUP.md) a [univerzální plugin](plugins/vosio/README.md) používají vlastní instalaci a osobní OAuth. Zveřejnění zdroje neaplikuje migrace ani nenasazuje web/Function na vzdálený target; živý Auth/Storage/provider běh se ověřuje samostatně.
+- [Český MCP setup](plugins/airsay-meet/SETUP.md) a [univerzální plugin](plugins/airsay-meet/README.md) používají vlastní instalaci a osobní OAuth. Zveřejnění zdroje neaplikuje migrace ani nenasazuje web/Function na vzdálený target; živý Auth/Storage/provider běh se ověřuje samostatně.
 
 ## [0.3.1] - 2026-09-05
 
